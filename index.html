@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="420 Cafe">
+<title>420 Friendly Cafe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{touch-action:manipulation;}
+:root{
+  --bg:#f5f0ff;--card:#fff;
+  --accent:#7c4dbd;--accent2:#9b6dd6;--accent3:#c4a0f0;
+  --text:#2a1a3e;--muted:#8878a0;--border:#e0d4f8;
+  --red:#c0392b;--blue:#2471a3;--light:#ede5ff;
+  --male:#4a90d9;--female:#e8609a;
+  --green:#34a853;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;flex-direction:column;height:100vh;max-width:980px;margin:0 auto}
+
+/* ── Topbar ── */
+.topbar{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 2px 12px rgba(124,77,189,.25)}
+.topbar h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.lang-btn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600}
+.lang-btn.active{background:rgba(255,255,255,.38)}
+
+/* ── Tabs ── */
+.tabs{display:flex;background:linear-gradient(135deg,#7c4dbd,#a87dd4);padding:0 8px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;gap:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 13px;color:rgba(255,255,255,.6);font-size:12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;flex-shrink:0;font-weight:600}
+.tab.active{color:#fff;border-bottom-color:#e0c8ff}
+
+/* ── Pages ── */
+.pages{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 130px;display:none}
+.page.active{display:block}
+
+/* ── Section title ── */
+.sec-title{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.7px;margin:14px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--accent2);display:flex;align-items:center;gap:6px}
+
+/* ── Customer panel ── */
+.cust-panel{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(124,77,189,.08)}
+.cust-title{font-size:11px;font-weight:800;color:var(--accent2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.cust-layout{display:flex;gap:10px;align-items:flex-start}
+.cust-gender-col{display:flex;flex-direction:column;gap:6px;flex-shrink:0;width:76px}
+.gender-card{border-radius:10px;border:1.5px solid var(--border);background:var(--bg);font-family:inherit;padding:8px 6px;text-align:center;transition:all .15s;width:100%}
+.gender-card .gc-label{font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.gender-card .gc-num-row{display:flex;align-items:center;justify-content:center;gap:4px}
+.gender-card .gc-btn{width:24px;height:24px;border:1px solid var(--border);border-radius:6px;background:var(--card);font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;flex-shrink:0;line-height:1;font-weight:700}
+.gender-card .gc-btn:active{background:var(--light)}
+.gender-card .gc-num{font-size:20px;font-weight:900;min-width:28px;text-align:center}
+.gender-card.male{border-color:#c0d8f0}
+.gender-card.male.active{background:#e8f3fd;border-color:var(--male)}
+.gender-card.male .gc-label{color:var(--male)}
+.gender-card.male .gc-num{color:var(--male)}
+.gender-card.female{border-color:#f0c8d8}
+.gender-card.female.active{background:#fde8f2;border-color:var(--female)}
+.gender-card.female .gc-label{color:var(--female)}
+.gender-card.female .gc-num{color:var(--female)}
+.cust-right{flex:1;min-width:0}
+.nat-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px}
+.nat-row{display:flex;gap:5px;flex-wrap:wrap}
+.nat-btn{padding:5px 10px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg);font-size:11px;cursor:pointer;font-family:inherit;font-weight:600}
+.nat-btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+
+/* ── Addon bar ── */
+.addon-bar{background:var(--card);border:2px solid var(--accent2);border-radius:14px;padding:10px 12px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(124,77,189,.1)}
+.addon-bar-label{font-size:11px;font-weight:800;color:var(--accent);white-space:nowrap;text-transform:uppercase;letter-spacing:.4px}
+.addon-pill{display:flex;align-items:center;gap:5px;padding:7px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--bg);font-size:12px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .12s}
+.addon-pill:active{transform:scale(.94)}
+.addon-pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.addon-extra{font-size:10px;opacity:.7}
+
+/* ── Menu ── */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:4px}
+.menu-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;user-select:none;transition:transform .1s;box-shadow:0 2px 6px rgba(107,63,160,.06)}
+.menu-card:active{transform:scale(.95)}
+.menu-card.has-temp{border-radius:14px 14px 0 0;border-bottom:none}
+.drink-img-wrap{height:84px;overflow:hidden;background:var(--light);position:relative;display:flex;align-items:center;justify-content:center}
+.drink-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+/* Skeleton shimmer */
+.img-skeleton{width:100%;height:100%;background:linear-gradient(160deg,#ede5ff,#d8c8f8 60%,#c8b8f0);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.img-skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 50%,transparent);background-size:200% 100%;animation:shimmer 1.6s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.img-skeleton svg{position:relative;z-index:1;opacity:.28}
+.card-body{padding:8px 10px}
+.card-name{font-size:12px;font-weight:700;line-height:1.3;margin-bottom:3px;color:var(--text)}
+.card-price{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.price-hot{font-size:13px;font-weight:800;color:var(--red);letter-spacing:-.3px}
+.price-ice{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:-.3px}
+.price-single{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:-.3px}
+/* Temp buttons */
+.temp-row{display:flex;border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px;overflow:hidden}
+.temp-btn{flex:1;padding:10px 4px;font-size:11px;cursor:pointer;background:var(--card);border:none;border-right:1px solid var(--border);color:var(--muted);font-family:inherit;font-weight:700;line-height:1.4;min-height:44px;touch-action:manipulation;-webkit-appearance:none;}
+.temp-btn:last-child{border-right:none}
+.temp-btn.hot-btn{color:var(--red)}
+.temp-btn.hot-btn:active{background:#fff0f0}
+.temp-btn.ice-btn{color:var(--blue)}
+.temp-btn.ice-btn:active{background:#eaf4ff}
+.temp-price{display:block;font-size:14px;font-weight:900;letter-spacing:-.3px;margin-top:2px}
+.temp-price.hot-price{color:var(--red)}
+.temp-price.ice-price{color:var(--blue)}
+
+/* ── Cart ── */
+.cart-panel{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1.5px solid var(--border);z-index:50;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px rgba(124,77,189,.15)}
+.cart-summary-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 6px;cursor:pointer;min-height:48px;user-select:none;}
+.cart-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 4px;cursor:pointer;min-height:48px;}
+.cart-left{display:flex;align-items:center;gap:9px}
+.cart-badge{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+.cart-total-txt{font-size:16px;font-weight:800;color:var(--accent)}
+/* confirm-btn is inline styled */
+.confirm-btn:active{opacity:.85}
+.cart-drawer{overflow:hidden;transition:max-height .3s ease;max-height:0}
+.cart-drawer.open{max-height:60vh}
+.cart-inner{padding:0 14px 12px;overflow-y:auto;max-height:60vh}
+.cart-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:.5px solid var(--border)}
+.cart-row-info{flex:1;min-width:0}
+.cart-row-name{font-size:13px;font-weight:600}
+.cart-row-addon{font-size:11px;color:var(--accent2);margin-top:1px}
+.qty-box{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.qty-btn{width:40px;height:40px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-appearance:none;}
+.qty-btn:active{background:var(--light)}
+.cart-row-price{font-size:13px;font-weight:800;min-width:52px;text-align:right;color:var(--accent);flex-shrink:0}
+.note-inp{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13px;margin-top:10px;font-family:inherit;background:var(--bg)}
+
+/* ── Orders page ── */
+.view-toggle{display:flex;background:var(--bg);border-radius:10px;padding:3px;gap:2px}
+.view-btn{padding:7px 16px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;background:transparent;color:var(--muted)}
+.view-btn.active{background:var(--card);color:var(--accent);box-shadow:0 1px 4px rgba(124,77,189,.15)}
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 6px rgba(107,63,160,.06)}
+.order-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.order-id{font-size:13px;font-weight:800;color:var(--accent)}
+.order-time{font-size:11px;color:var(--muted);margin-top:2px}
+.order-amt{font-size:16px;font-weight:800;color:var(--accent)}
+.order-items-txt{font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.order-acts{display:flex;gap:6px;margin-top:8px}
+.cust-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-right:4px;margin-bottom:5px}
+.cust-badge.male{background:#e8f3fd;color:var(--male)}
+.cust-badge.female{background:#fde8f2;color:var(--female)}
+.btn-sm{padding:7px 12px;border-radius:8px;font-size:12px;cursor:pointer;border:1.5px solid var(--border);background:var(--card);font-family:inherit;font-weight:600;touch-action:manipulation;-webkit-appearance:none;}
+.btn-sm:active{background:var(--bg)}
+.btn-danger{border-color:var(--red);color:var(--red)}
+.btn-danger:active{background:#fff0f0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tool-btn{padding:8px 14px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);font-size:12px;cursor:pointer;font-family:inherit;font-weight:600}
+.tool-btn:active{background:var(--light)}
+/* Orders table */
+.orders-table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-bottom:12px}
+.orders-table{width:100%;font-size:12px;border-collapse:collapse;background:var(--card)}
+.orders-table th{background:var(--accent);color:#fff;padding:10px;text-align:left;font-weight:700;font-size:11px;white-space:nowrap}
+.orders-table td{padding:8px 10px;border-bottom:.5px solid var(--border);vertical-align:middle}
+.orders-table tr:last-child td{border-bottom:none}
+.orders-table tr:nth-child(even) td{background:#faf7ff}
+
+/* ── Summary page ── */
+.date-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.date-tabs::-webkit-scrollbar{display:none}
+.date-tab{padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--card);white-space:nowrap;flex-shrink:0;font-family:inherit}
+.date-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.summary-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.hero-card{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 4px 12px rgba(124,77,189,.2)}
+.hero-num{font-size:24px;font-weight:900;line-height:1}
+.hero-label{font-size:10px;opacity:.85;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.chart-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(124,77,189,.06)}
+.chart-title{font-size:11px;font-weight:800;color:var(--accent);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bar-rank{font-size:12px;font-weight:800;color:var(--muted);min-width:16px;text-align:right}
+.bar-name{font-size:12px;font-weight:600;min-width:100px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#7c4dbd,#a87dd4);border-radius:5px}
+.bar-qty{font-size:12px;font-weight:800;color:var(--accent);min-width:28px;text-align:right}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(107,63,160,.06)}
+.nat-summary{display:flex;flex-wrap:wrap;gap:6px}
+.nat-badge{padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;background:var(--light);color:var(--accent)}
+/* Excel table */
+.xl-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card)}
+.xl-table thead tr{background:var(--accent);color:#fff}
+.xl-table th{padding:9px 10px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.xl-table td{padding:8px 10px;border-bottom:.5px solid var(--border);white-space:nowrap}
+.xl-table .xl-alt td{background:#faf7ff}
+.xl-table tfoot .xl-total td{background:var(--light);font-weight:800;color:var(--accent);border-top:1.5px solid var(--accent3)}
+.xl-table .num{text-align:right}
+.xl-table .xl-money{font-weight:700;color:var(--accent)}
+.xl-table .xl-pct{color:var(--muted)}
+.xl-table .xl-male{color:var(--male)}
+.xl-table .xl-female{color:var(--female)}
+.xl-table .xl-date{font-weight:600}
+.xl-table .xl-name{font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+
+/* ── Menu management ── */
+.edit-form{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.form-input{padding:10px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;background:var(--card);font-family:inherit;-webkit-appearance:none}
+.form-input:focus{outline:none;border-color:var(--accent2)}
+.add-btn{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;cursor:pointer;width:100%;font-family:inherit;font-weight:800;touch-action:manipulation;-webkit-appearance:none;min-height:44px;}
+.add-btn:active{opacity:.85}
+.temp-toggle-row{display:flex;gap:6px;flex-wrap:wrap}
+.temp-toggle-btn{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;border:2px solid var(--border);background:var(--bg);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.temp-toggle-btn.active{border-color:var(--accent);background:var(--light);color:var(--accent)}
+.img-upload-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;border:2px dashed var(--accent3);border-radius:10px;cursor:pointer;font-size:12px;font-weight:700;color:var(--accent);background:var(--light);grid-column:1/-1}
+.menu-list-item{display:flex;align-items:center;gap:8px;padding:9px;background:var(--card);border-radius:10px;margin-bottom:7px;border:1px solid var(--border)}
+.ml-img{width:42px;height:42px;border-radius:10px;object-fit:cover;background:var(--light);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden}
+.ml-img img{width:100%;height:100%;object-fit:cover}
+.ml-info{flex:1;min-width:0}
+.ml-name{font-size:13px;font-weight:700}
+.ml-price{font-size:11px;color:var(--muted);margin-top:2px}
+.badge-hi{font-size:10px;padding:2px 6px;border-radius:5px;background:var(--light);color:var(--accent);font-weight:800}
+.cat-label-mg{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;margin:12px 0 5px;letter-spacing:.4px}
+
+/* ── Google Sheets bar ── */
+.sheets-bar{background:#fff;border:2px solid var(--green);border-radius:12px;padding:10px 14px;margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(52,168,83,.12)}
+.sheets-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;flex:1;min-width:0}
+.sheets-dot{width:8px;height:8px;border-radius:50%;background:#ccc;flex-shrink:0}
+.sheets-dot.connected{background:var(--green);animation:pulse-g 2s infinite}
+.sheets-dot.error{background:var(--red)}
+@keyframes pulse-g{0%,100%{opacity:1}50%{opacity:.35}}
+.sheets-url-input{flex:1;min-width:160px;padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:11px;font-family:inherit;background:var(--bg)}
+.sheets-url-input:focus{outline:none;border-color:var(--green)}
+.sheets-btn{padding:7px 14px;border-radius:8px;border:none;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.sheets-btn.connect{background:var(--green);color:#fff}
+.sheets-btn.sync{background:#4285f4;color:#fff}
+.sheets-btn.disconnect{background:#fff;border:1.5px solid var(--red);color:var(--red)}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 0}
+.modal-head{padding:14px 16px 12px;border-bottom:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:1}
+.modal-head h2{font-size:16px;font-weight:800}
+.modal-close{background:none;border:none;font-size:26px;cursor:pointer;color:var(--muted);line-height:1;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.modal-close:active{background:var(--bg)}
+.modal-body{padding:16px}
+
+/* ── Toast ── */
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(-80px);background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;padding:10px 20px;border-radius:30px;font-size:13px;z-index:400;transition:transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;pointer-events:none;font-weight:700;top:max(env(safe-area-inset-top),16px)}
+.toast.show{transform:translateX(-50%) translateY(16px)}
+.no-data{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px}
+.hint{font-size:11px;color:var(--muted);margin-bottom:10px;padding:0 2px}
+@media(min-width:600px){.menu-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* ── Receipt / POS ── */
+.receipt-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.receipt-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;box-shadow:0 2px 6px rgba(107,63,160,.06);cursor:pointer;transition:transform .1s}
+.receipt-card:active{transform:scale(.98)}
+.rc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rc-id{font-size:14px;font-weight:800;color:var(--accent)}
+.rc-time{font-size:11px;color:var(--muted)}
+.rc-total{font-size:18px;font-weight:900;color:var(--accent)}
+.rc-items{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+.rc-cust{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.rc-cust-badge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:700}
+.rc-actions{display:flex;gap:6px;margin-top:8px}
+/* Receipt print modal */
+.pos-receipt{font-family:'Courier New',monospace;background:#fff;color:#000;padding:20px 16px;max-width:320px;margin:0 auto;font-size:13px;line-height:1.6}
+.pos-receipt .r-logo{text-align:center;font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:4px}
+.pos-receipt .r-sub{text-align:center;font-size:11px;color:#555;margin-bottom:12px}
+.pos-receipt .r-divider{border:none;border-top:1px dashed #999;margin:8px 0}
+.pos-receipt .r-divider-solid{border:none;border-top:2px solid #000;margin:8px 0}
+.pos-receipt .r-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.pos-receipt .r-row .r-name{flex:1;word-break:break-word}
+.pos-receipt .r-row .r-amt{white-space:nowrap;font-weight:700;min-width:60px;text-align:right}
+.pos-receipt .r-total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:900;padding:4px 0}
+.pos-receipt .r-tax-row{display:flex;justify-content:space-between;font-size:11px;color:#555;padding:1px 0}
+.pos-receipt .r-footer{text-align:center;font-size:11px;color:#555;margin-top:8px}
+.pos-receipt .r-order-num{text-align:center;font-size:22px;font-weight:900;letter-spacing:4px;padding:8px 0;border:2px solid #000;margin:10px 0}
+.pos-receipt .r-section{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:8px;margin-bottom:2px}
+.pos-receipt .r-cust-row{font-size:12px;color:#333}
+.print-btn-row{display:flex;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.print-btn{flex:1;padding:12px;border-radius:10px;border:none;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.print-btn.primary{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff}
+.print-btn.secondary{background:var(--bg);border:1.5px solid var(--border);color:var(--text)}
+.receipt-filter{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.receipt-filter::-webkit-scrollbar{display:none}
+.rf-btn{padding:6px 14px;border-radius:16px;border:1.5px solid var(--border);background:var(--card);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0}
+.rf-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.receipt-search{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13px;font-family:inherit;background:var(--card);margin-bottom:10px}
+.receipt-search:focus{outline:none;border-color:var(--accent2)}
+.r-stamp{text-align:center;margin:10px 0;font-size:30px;font-weight:900;letter-spacing:3px;color:#7c4dbd;border:3px solid #7c4dbd;padding:6px 16px;display:inline-block;transform:rotate(-8deg);opacity:.5}
+@media print{
+  body *{visibility:hidden}
+  .pos-receipt, .pos-receipt *{visibility:visible}
+  .pos-receipt{position:fixed;left:0;top:0;width:100%;padding:12px;font-size:12px}
+  .print-btn-row{display:none!important}
+}
+
+/* Supabase sync indicator */
+.supa-bar{position:fixed;top:max(env(safe-area-inset-top),0px);right:0;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:0 0 0 8px;z-index:999;display:flex;align-items:center;gap:5px;transition:opacity .3s}
+.supa-dot{width:7px;height:7px;border-radius:50%;background:#ccc;flex-shrink:0}
+.supa-dot.ok{background:#34a853}
+.supa-dot.err{background:#ea4335}
+.supa-dot.sync{background:#fbbc04;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Receipt table view */
+.receipt-table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
+.receipt-table{width:100%;font-size:12px;border-collapse:collapse;background:var(--card)}
+.receipt-table th{background:var(--accent);color:#fff;padding:9px 10px;text-align:left;font-weight:700;font-size:11px;white-space:nowrap}
+.receipt-table td{padding:8px 10px;border-bottom:.5px solid var(--border);vertical-align:middle}
+.receipt-table tr:last-child td{border-bottom:none}
+.receipt-table tr:nth-child(even) td{background:#faf7ff}
+.receipt-table .rt-id{font-weight:800;color:var(--accent)}
+.receipt-table .rt-amt{font-weight:800;color:var(--accent);text-align:right;white-space:nowrap}
+.receipt-table .rt-actions{display:flex;gap:4px;justify-content:flex-end}
+
+/* ── Compact Customer Panel ── */
+.cust-panel-v2{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.cust-panel-v2 .cust-title{font-size:10px;font-weight:800;color:var(--accent2);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.gender-row-h{display:flex;gap:6px;margin-bottom:8px}
+.gender-card-h{flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);transition:all .15s}
+.gender-card-h.male.active{background:#e8f3fd;border-color:var(--male)}
+.gender-card-h.female.active{background:#fde8f2;border-color:var(--female)}
+.gc-h-label{font-size:11px;font-weight:700;color:var(--muted);flex-shrink:0;min-width:28px}
+.gender-card-h.male .gc-h-label{color:var(--male)}
+.gender-card-h.female .gc-h-label{color:var(--female)}
+.gc-h-controls{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}
+.gc-h-btn{width:44px;height:44px;border:1.5px solid var(--border);border-radius:10px;background:var(--card);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;line-height:1;flex-shrink:0;touch-action:manipulation;-webkit-appearance:none;}
+.gc-h-btn:active{background:var(--light);transform:scale(.9)}
+.gc-h-num{font-size:20px;font-weight:900;min-width:30px;text-align:center}
+.gender-card-h.male .gc-h-num{color:var(--male)}
+.gender-card-h.female .gc-h-num{color:var(--female)}
+.nat-row-compact{display:flex;gap:4px;flex-wrap:wrap}
+.nat-btn-sm{padding:4px 9px;border-radius:14px;border:1.5px solid var(--border);background:var(--bg);font-size:11px;cursor:pointer;font-family:inherit;font-weight:600}
+.nat-btn-sm.active{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+
+/* ── Quick-add popup ── */
+.quick-add-popup{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.quick-add-popup.open{display:flex}
+.qa-box{background:var(--card);border-radius:18px;width:100%;max-width:360px;overflow:hidden;box-shadow:0 12px 40px rgba(124,77,189,.25)}
+.qa-head{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.qa-head h3{font-size:15px;font-weight:800}
+.qa-close{background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.qa-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.qa-field{display:flex;flex-direction:column;gap:5px}
+.qa-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.qa-input{padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;background:var(--bg);-webkit-appearance:none}
+.qa-input:focus{outline:none;border-color:var(--accent2)}
+.qa-temp-row{display:flex;gap:6px}
+.qa-temp-btn{flex:1;padding:8px;border-radius:8px;border:2px solid var(--border);background:var(--bg);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.qa-temp-btn.active{border-color:var(--accent);background:var(--light);color:var(--accent)}
+.qa-foot{display:flex;gap:8px;padding:0 16px 16px}
+.qa-confirm{flex:1;padding:12px;background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.qa-cancel{padding:12px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* ── Quick-add + button in section title ── */
+.cat-add-btn{margin-left:auto;width:26px;height:26px;border-radius:7px;border:2px solid var(--accent3);background:var(--light);color:var(--accent);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-weight:900}
+.cat-add-btn:active{background:var(--accent);color:#fff}
+
+/* ── Payment method ── */
+.pay-row{display:flex;gap:8px;margin-top:8px}
+.pay-btn{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--border);background:var(--bg);font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2;touch-action:manipulation;-webkit-appearance:none;min-height:60px;}
+.pay-btn:active{transform:scale(.94)}
+.pay-btn.active{border-width:2.5px}
+.pay-btn.cash.active{background:#e8f5e9;border-color:#34a853;color:#1e7e34}
+.pay-btn.qr.active{background:#e3f2fd;border-color:#1976d2;color:#1565c0}
+.pay-btn.yui.active{background:#fce4ec;border-color:#c2185b;color:#880e4f}
+.pay-btn .pay-icon{font-size:20px}
+.pay-btn .pay-label{font-size:11px;font-weight:700}
+
+/* ── Yu-i San checklist page ── */
+.yui-hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.yui-hero-card{border-radius:14px;padding:14px 12px;text-align:center}
+.yui-hero-card.unchecked{background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff}
+.yui-hero-card.checked{background:linear-gradient(135deg,#c2185b,#e91e63);color:#fff}
+.yui-num{font-size:26px;font-weight:900;line-height:1}
+.yui-label{font-size:10px;opacity:.85;margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+.yui-date-tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.yui-date-tabs::-webkit-scrollbar{display:none}
+.yui-date-tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--card);white-space:nowrap;flex-shrink:0;font-family:inherit}
+.yui-date-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.yui-order-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer;transition:all .15s}
+.yui-order-row:active{transform:scale(.98)}
+.yui-order-row.checked-row{background:#fce4ec;border-color:#f48fb1}
+.yui-check-box{width:28px;height:28px;border-radius:8px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;font-weight:900;transition:all .15s}
+.yui-check-box.checked{background:#c2185b;border-color:#c2185b;color:#fff}
+.yui-order-info{flex:1;min-width:0}
+.yui-order-id{font-size:13px;font-weight:800;color:var(--accent)}
+.yui-order-time{font-size:11px;color:var(--muted);margin-top:1px}
+.yui-order-items{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yui-order-amt{font-size:15px;font-weight:900;color:#c2185b;flex-shrink:0}
+.yui-pay-badge{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:700;margin-top:2px;display:inline-block}
+.yui-pay-cash{background:#e8f5e9;color:#1e7e34}
+.yui-pay-qr{background:#e3f2fd;color:#1565c0}
+.yui-pay-yui{background:#fce4ec;color:#880e4f}
+.yui-summary-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.yui-summary-title{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.yui-summary-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:.5px solid var(--border)}
+.yui-summary-row:last-child{border-bottom:none}
+.yui-summary-label{font-size:13px;color:var(--muted)}
+.yui-summary-val{font-size:15px;font-weight:800}
+.yui-summary-val.pending{color:#c2185b}
+.yui-summary-val.done{color:#34a853}
+
+/* ── Date picker ── */
+.yui-date-pick-btn{padding:6px 12px;border-radius:20px;border:1.5px solid var(--accent3);background:var(--light);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.yui-date-pick-btn:active{background:var(--accent);color:#fff}
+.datepick-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:none;align-items:flex-end;justify-content:center}
+.datepick-overlay.open{display:flex}
+.datepick-box{background:var(--card);border-radius:20px 20px 0 0;width:100%;max-width:480px;padding:20px 16px;padding-bottom:max(20px,env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(124,77,189,.2)}
+.datepick-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 14px}
+.datepick-title{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:14px;text-align:center}
+.datepick-input{width:100%;padding:12px 14px;border:2px solid var(--border);border-radius:12px;font-size:16px;font-family:inherit;background:var(--bg);color:var(--text);-webkit-appearance:none;margin-bottom:12px}
+.datepick-input:focus{outline:none;border-color:var(--accent2)}
+.datepick-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.datepick-short{padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.datepick-short:active{background:var(--light)}
+.datepick-recent-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.datepick-recent{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.datepick-recent-btn{padding:6px 12px;border-radius:16px;border:1.5px solid var(--border);background:var(--bg);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.datepick-recent-btn:active{background:var(--light)}
+.datepick-confirm{width:100%;padding:13px;background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.datepick-confirm:active{opacity:.85}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <h1>🌿 420 Friendly Cafe</h1>
+    <div style="display:flex;gap:5px">
+      <button class="lang-btn active" onclick="setLang('th',event)">ไทย</button>
+      <button class="lang-btn" onclick="setLang('en',event)">EN</button>
+      <button class="lang-btn" onclick="setLang('ja',event)">日本語</button>
+    </div>
+  </div>
+  <div class="supa-bar" id="supaBar">
+    <div class="supa-dot" id="supaDot"></div>
+    <span id="supaStatus">กำลังเชื่อม...</span>
+  </div>
+  <div class="tabs">
+    <div class="tab active" id="tab-order" onclick="switchTab('order',this)">☕ สั่งออเดอร์</div>
+    <div class="tab" id="tab-orders" onclick="switchTab('orders',this)">📋 บันทึก</div>
+    <div class="tab" id="tab-receipt" onclick="switchTab('receipt',this)">🧾 ใบเสร็จ</div>
+    <div class="tab" id="tab-summary" onclick="switchTab('summary',this)">📊 สรุปยอด</div>
+    <div class="tab" id="tab-menu" onclick="switchTab('menu',this)">⚙️ จัดการเมนู</div>
+    <div class="tab" id="tab-yui" onclick="switchTab('yui',this)">💰 Yu-i San</div>
+  </div>
+  <div class="pages">
+    <div class="page active" id="page-order"></div>
+    <div class="page" id="page-orders"></div>
+    <div class="page" id="page-receipt"></div>
+    <div class="page" id="page-summary"></div>
+    <div class="page" id="page-menu"></div>
+    <div class="page" id="page-yui"></div>
+  </div>
+</div>
+
+<div class="cart-panel" id="cartPanel">
+  <!-- Top row: summary info - tap to expand -->
+  <div class="cart-summary-row" id="cartSummaryRow" onclick="toggleCart()">
+    <div class="cart-left">
+      <div class="cart-badge" id="cartCount">0</div>
+      <span id="cartLabel" style="font-size:13px;font-weight:600;color:var(--text)">รายการในตะกร้า</span>
+      <span class="cart-total-txt" id="cartTotal">฿0</span>
+    </div>
+    <span class="cart-expand-icon" id="cartExpandIcon">▲</span>
+  </div>
+  <!-- Drawer: order items + note -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-inner">
+      <div id="cartItems"></div>
+      <input class="note-inp" id="orderNote" placeholder="หมายเหตุ...">
+      <div style="font-size:11px;color:var(--muted);margin-top:6px" id="cartHint"></div>
+    </div>
+  </div>
+  <!-- Confirm button: completely separate, full width, always visible -->
+  <div style="padding:8px 12px 10px;padding-bottom:max(10px,env(safe-area-inset-bottom));">
+    <button id="confirmBtn"
+      style="display:block;width:100%;padding:16px;background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 16px rgba(124,77,189,.4);-webkit-appearance:none;touch-action:manipulation;letter-spacing:.3px;"
+      onclick="confirmOrder()">
+      ยืนยันออเดอร์ ✓
+    </button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="editModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Quick-add popup -->
+<div class="quick-add-popup" id="qaPopup" onclick="if(event.target===this)closeQA()">
+  <div class="qa-box">
+    <div class="qa-head">
+      <h3 id="qaTitle">+ เพิ่มเมนูใหม่</h3>
+      <button class="qa-close" onclick="closeQA()">×</button>
+    </div>
+    <div class="qa-body">
+      <div class="qa-field">
+        <label class="qa-label">ชื่อเมนู</label>
+        <input class="qa-input" id="qaName" placeholder="เช่น Cold Brew">
+      </div>
+      <div class="qa-field">
+        <label class="qa-label">ประเภท</label>
+        <div class="qa-temp-row">
+          <button class="qa-temp-btn active" id="qaTmpNone" onclick="setQATemp('none')">฿ ราคาเดียว</button>
+          <button class="qa-temp-btn" id="qaTmpHot" onclick="setQATemp('hot')">ร้อน</button>
+          <button class="qa-temp-btn" id="qaTmpIce" onclick="setQATemp('ice')">เย็น</button>
+          <button class="qa-temp-btn" id="qaTmpBoth" onclick="setQATemp('both')">H+I</button>
+        </div>
+      </div>
+      <div class="qa-field" id="qaPriceField">
+        <label class="qa-label" id="qaPriceLabel">ราคา (฿)</label>
+        <input class="qa-input" id="qaPrice" type="number" inputmode="numeric" placeholder="90">
+      </div>
+      <div class="qa-field" id="qaPriceIceField" style="display:none">
+        <label class="qa-label">ราคาเย็น (฿)</label>
+        <input class="qa-input" id="qaPriceIce" type="number" inputmode="numeric" placeholder="100">
+      </div>
+    </div>
+    <div class="qa-foot">
+      <button class="qa-cancel" onclick="closeQA()">ยกเลิก</button>
+      <button class="qa-confirm" onclick="confirmQA()">+ เพิ่มเมนู</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Date picker overlay -->
+<div class="datepick-overlay" id="datepickOverlay" onclick="if(event.target===this)closeDatePick()">
+  <div class="datepick-box">
+    <div class="datepick-handle"></div>
+    <div class="datepick-title">📅 เลือกวันที่ดูข้อมูล</div>
+    <input type="date" class="datepick-input" id="datepickInput" onchange="onDatePickChange(this.value)">
+    <div class="datepick-shortcuts" id="datepickShortcuts"></div>
+    <div class="datepick-recent-title" id="datepickRecentTitle">วันที่มีออเดอร์ล่าสุด</div>
+    <div class="datepick-recent" id="datepickRecentList"></div>
+    <button class="datepick-confirm" onclick="confirmDatePick()">ดูข้อมูล</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── DATA ── */
+const NATS=['🇹🇭 ไทย','🇺🇸 อเมริกา','🇬🇧 อังกฤษ','🇯🇵 ญี่ปุ่น','🇨🇳 จีน','🇰🇷 เกาหลี','🇩🇪 เยอรมัน','🇫🇷 ฝรั่งเศส','🇦🇺 ออสเตรเลีย','🇨🇦 แคนาดา','🇮🇳 อินเดีย','🇷🇺 รัสเซีย','🇸🇬 สิงคโปร์','🇲🇾 มาเลเซีย','🇮🇩 อินโดนีเซีย','🇻🇳 เวียดนาม','🌍 อื่นๆ'];
+const ADDONS=[{id:'soy',emoji:'🌱',key:'soyMilk',price:30},{id:'oat',emoji:'🌾',key:'oatMilk',price:40},{id:'shot',emoji:'☕',key:'extraShot',price:50}];
+const CAT_COLOR={'COFFEE':'#6b3fa0','TEA':'#2d7a4f','COCOA':'#7a3a10','SODA':'#1a6aa0','SMOOTHIE':'#c0394a','BOTTLE':'#2a6496','BEER':'#b07800'};
+const CAT_EMOJI={'COFFEE':'☕','TEA':'🫖','COCOA':'🍫','SODA':'🥤','SMOOTHIE':'🥤','BOTTLE':'🍶','BEER':'🍺'};
+const T={
+  th:{
+    orderTab:'☕ สั่งออเดอร์',ordersTab:'📋 บันทึก',summaryTab:'📊 สรุปยอด',menuTab:'⚙️ จัดการเมนู',receiptTab:'🧾 ใบเสร็จ',
+    cartLabel:'รายการในตะกร้า',confirmBtn:'ยืนยันออเดอร์ ✓',orderNote:'หมายเหตุ...',
+    hot:'ร้อน',ice:'เย็น',
+    soyMilk:'Soy Milk',oatMilk:'Oat Milk',extraShot:'Extra Shot',customLabel:'Custom Add-ons',
+    custTitle:'ข้อมูลลูกค้า',nationality:'สัญชาติ',male:'ชาย',female:'หญิง',
+    hint:'เลือก add-on แล้วจิ้มเมนู',
+    today:'วันนี้',week:'สัปดาห์นี้',allTime:'ทั้งหมด',noData:'ยังไม่มีข้อมูล',
+    saveEdit:'บันทึก',cancel:'ยกเลิก',editMenu:'แก้ไข',deleteMenu:'ลบ',
+    toastConfirm:'✓ บันทึกออเดอร์',toastDelete:'🗑 ลบแล้ว',toastSave:'✓ บันทึกแล้ว',
+    saveMenu:'เพิ่มเมนู',hotOnly:'ร้อนอย่างเดียว',iceOnly:'เย็นอย่างเดียว',both:'ร้อน & เย็น',
+    exportJson:'Export JSON',exportCsv:'Export CSV',importFile:'Import JSON',importCsv:'Import CSV',
+    orders:'ออเดอร์',cardView:'การ์ด',tableView:'ตาราง',syncSupabase:'Sync Supabase',
+    receiptTitle:'ใบเสร็จรับเงิน',receiptSearchPH:'ค้นหา ออเดอร์ / เมนู / ยอด...',
+    viewReceipt:'ดูใบเสร็จ',printReceipt:'พิมพ์',bills:'บิล',todaySales:'ยอดวันนี้',todayBills:'บิลวันนี้',
+    receiptItems:'รายการสินค้า',receiptTotal:'รวมทั้งสิ้น',receiptVat:'VAT 7%',receiptBeforeVat:'ราคาก่อน VAT',
+    receiptNote:'หมายเหตุ',receiptCust:'ข้อมูลลูกค้า',receiptFooter:'ขอบคุณที่ใช้บริการ',
+    addPrice:'ราคา (฿)',addPriceHot:'ราคาร้อน (฿)',addPriceIce:'ราคาเย็น (฿)',addCat:'หมวดหมู่',addName:'ชื่อเมนู',addNewCat:'หมวดหมู่ใหม่',addPriceType:'ประเภทราคา',addPriceSingle:'ราคาเดียว',
+    uploadImg:'อัปโหลดรูป',genImg:'AI เจนรูป',allItems:'รายการทั้งหมด',
+    noteLabel:'หมายเหตุ',
+    addItem:'เพิ่มรายการใหม่',
+    yuiTab:'💰 Yu-i San',
+    yuiToday:'วันนี้',
+  },
+  en:{
+    orderTab:'☕ Order',ordersTab:'📋 Records',summaryTab:'📊 Summary',menuTab:'⚙️ Menu',receiptTab:'🧾 Receipts',
+    cartLabel:'Cart',confirmBtn:'Confirm Order ✓',orderNote:'Note...',
+    hot:'Hot',ice:'Ice',
+    soyMilk:'Soy Milk',oatMilk:'Oat Milk',extraShot:'Extra Shot',customLabel:'Custom Add-ons',
+    custTitle:'Customer Info',nationality:'Nationality',male:'Male',female:'Female',
+    hint:'Select add-on then tap drink',
+    today:'Today',week:'This Week',allTime:'All Time',noData:'No data yet',
+    saveEdit:'Save',cancel:'Cancel',editMenu:'Edit',deleteMenu:'Delete',
+    toastConfirm:'✓ Order saved',toastDelete:'🗑 Deleted',toastSave:'✓ Saved',
+    saveMenu:'Add Item',hotOnly:'Hot only',iceOnly:'Ice only',both:'Hot & Ice',
+    exportJson:'Export JSON',exportCsv:'Export CSV',importFile:'Import JSON',importCsv:'Import CSV',
+    orders:'Orders',cardView:'Card',tableView:'Table',syncSupabase:'Sync Supabase',
+    receiptTitle:'RECEIPT',receiptSearchPH:'Search order / item / amount...',
+    viewReceipt:'View Receipt',printReceipt:'Print',bills:'Bills',todaySales:"Today's Sales",todayBills:"Today's Bills",
+    receiptItems:'Items',receiptTotal:'Total',receiptVat:'VAT 7%',receiptBeforeVat:'Before VAT',
+    receiptNote:'Note',receiptCust:'Customer',receiptFooter:'Thank you for your visit',
+    addPrice:'Price (฿)',addPriceHot:'Hot Price (฿)',addPriceIce:'Ice Price (฿)',addCat:'Category',addName:'Item Name',addNewCat:'New Category',addPriceType:'Price Type',addPriceSingle:'Single Price',
+    uploadImg:'Upload Image',genImg:'AI Generate',allItems:'All Items',
+    noteLabel:'Note',
+    addItem:'Add New Item',
+    todayBills:"Today's Bills",
+    todaySales:"Today's Sales",
+    yuiTab:'💰 Yu-i San',
+    yuiToday:'Today',
+  },
+  ja:{
+    orderTab:'☕ 注文',ordersTab:'📋 記録',summaryTab:'📊 集計',menuTab:'⚙️ メニュー',receiptTab:'🧾 領収書',
+    cartLabel:'カート',confirmBtn:'注文確定 ✓',orderNote:'メモ...',
+    hot:'ホット',ice:'アイス',
+    soyMilk:'豆乳',oatMilk:'オーツミルク',extraShot:'エクストラショット',customLabel:'カスタム追加',
+    custTitle:'顧客情報',nationality:'国籍',male:'男性',female:'女性',
+    hint:'追加を選んでタップ',
+    today:'本日',week:'今週',allTime:'全期間',noData:'データなし',
+    saveEdit:'保存',cancel:'キャンセル',editMenu:'編集',deleteMenu:'削除',
+    toastConfirm:'✓ 注文保存済',toastDelete:'🗑 削除済',toastSave:'✓ 保存済',
+    saveMenu:'追加',hotOnly:'ホットのみ',iceOnly:'アイスのみ',both:'ホット&アイス',
+    exportJson:'JSON書出',exportCsv:'CSV書出',importFile:'JSON読込',importCsv:'CSV読込',
+    orders:'注文',cardView:'カード',tableView:'テーブル',syncSupabase:'Sync Supabase',
+    receiptTitle:'領収書',receiptSearchPH:'注文/商品/金額を検索...',
+    viewReceipt:'領収書を見る',printReceipt:'印刷',bills:'件',todaySales:'本日売上',todayBills:'本日注文数',
+    receiptItems:'商品',receiptTotal:'合計',receiptVat:'VAT 7%',receiptBeforeVat:'税抜価格',
+    receiptNote:'メモ',receiptCust:'顧客情報',receiptFooter:'ご来店ありがとうございました',
+    addPrice:'価格(฿)',addPriceHot:'ホット価格(฿)',addPriceIce:'アイス価格(฿)',addCat:'カテゴリ',addName:'商品名',addNewCat:'新カテゴリ',addPriceType:'価格タイプ',addPriceSingle:'単一価格',
+    uploadImg:'画像アップロード',genImg:'AI生成',allItems:'全商品',
+    noteLabel:'メモ',
+    addItem:'新規追加',
+    yuiTab:'💰 Yu-i San',
+    yuiToday:'本日',
+  }
+};
+
+/* ── STATE ── */
+let lang='th', activeAddons={}, cart=[], summaryMode='today', ordersView='card', receiptView='card', newTempMode='none', editingId=null;
+let custState={malePax:0,femalePax:0,nationality:null,payMethod:null};
+let orders=[];try{orders=JSON.parse(localStorage.getItem('cafe420_orders')||'[]')}catch{}
+let menuData=[];try{menuData=JSON.parse(localStorage.getItem('cafe420_menu')||'null')}catch{}
+let imgCache={};try{imgCache=JSON.parse(localStorage.getItem('cafe420_imgs')||'{}')}catch{}
+
+// ── Migrate old format (hasTemp:bool) to new (tempMode:'both'/'hot'/'ice'/'none') ──
+if(menuData&&menuData.length){
+  menuData=menuData.map(m=>{
+    if(m.tempMode)return m; // already new format
+    // legacy hasTemp field
+    if(m.hasTemp===true){
+      return {...m, tempMode: m.priceIce?'both':'hot', priceIce: m.priceIce||null};
+    }
+    if(m.hasTemp===false){
+      return {...m, tempMode: m.priceIce?'ice':'none'};
+    }
+    // unknown - guess from priceIce
+    return {...m, tempMode: m.priceIce?'both':'none'};
+  });
+  localStorage.setItem('cafe420_menu', JSON.stringify(menuData));
+}
+
+if(!menuData||!menuData.length) menuData=[
+  {id:'esp',name:'Espresso',cat:'COFFEE',emoji:'☕',price:80,priceIce:null,tempMode:'hot'},
+  {id:'ame',name:'Americano',cat:'COFFEE',emoji:'🖤',price:80,priceIce:90,tempMode:'both'},
+  {id:'lat',name:'Latte',cat:'COFFEE',emoji:'🥛',price:90,priceIce:100,tempMode:'both'},
+  {id:'ora',name:'Orange Americano',cat:'COFFEE',emoji:'🍊',price:130,priceIce:null,tempMode:'hot'},
+  {id:'bte',name:'Basic Tea',cat:'TEA',emoji:'🫖',price:60,priceIce:75,tempMode:'both'},
+  {id:'tha',name:'Thai Tea',cat:'TEA',emoji:'🧡',price:80,priceIce:90,tempMode:'both'},
+  {id:'ttl',name:'Thai Tea Latte',cat:'TEA',emoji:'🧋',price:90,priceIce:100,tempMode:'both'},
+  {id:'mat',name:'Matcha',cat:'COCOA',emoji:'🍵',price:110,priceIce:120,tempMode:'both'},
+  {id:'coc',name:'Cocoa',cat:'COCOA',emoji:'🍫',price:90,priceIce:100,tempMode:'both'},
+  {id:'col',name:'Cocoa Latte',cat:'COCOA',emoji:'🤎',price:100,priceIce:110,tempMode:'both'},
+  {id:'cal',name:'Calpis Soda',cat:'SODA',emoji:'🥤',price:100,priceIce:null,tempMode:'ice'},
+  {id:'blu',name:'Blue Hawaii',cat:'SODA',emoji:'💙',price:100,priceIce:null,tempMode:'ice'},
+  {id:'str',name:'Strawberry Soda',cat:'SODA',emoji:'🍓',price:100,priceIce:null,tempMode:'ice'},
+  {id:'cra',name:'Craft Cola',cat:'SODA',emoji:'🫧',price:120,priceIce:null,tempMode:'ice'},
+  {id:'ban',name:'Banana Smoothie',cat:'SMOOTHIE',emoji:'🍌',price:130,priceIce:null,tempMode:'ice'},
+  {id:'smo',name:'Strawberry Smoothie',cat:'SMOOTHIE',emoji:'🍓',price:140,priceIce:null,tempMode:'ice'},
+  {id:'coke',name:'Coca-Cola (กระป๋อง)',cat:'BOTTLE',emoji:'🥤',price:40,priceIce:null,tempMode:'none'},
+  {id:'spr',name:'Sprite (กระป๋อง)',cat:'BOTTLE',emoji:'🥤',price:40,priceIce:null,tempMode:'none'},
+  {id:'h2o',name:'น้ำเปล่า',cat:'BOTTLE',emoji:'💧',price:15,priceIce:null,tempMode:'none'},
+  {id:'rdb',name:'Red Bull',cat:'BOTTLE',emoji:'🐂',price:30,priceIce:null,tempMode:'none'},
+  {id:'sgh',name:'สิงห์ (กระป๋อง)',cat:'BEER',emoji:'🍺',price:55,priceIce:null,tempMode:'none'},
+  {id:'chg',name:'ช้าง (กระป๋อง)',cat:'BEER',emoji:'🍺',price:50,priceIce:null,tempMode:'none'},
+];
+
+function saveMenu(){localStorage.setItem('cafe420_menu',JSON.stringify(menuData))}
+function t(k){return T[lang][k]||T.th[k]||k}
+
+/* ── LANG ── */
+function setLang(l,ev){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  ev.target.classList.add('active');
+  // Update all static UI text
+  // Update confirm button text
+  const cb=document.getElementById('confirmBtn');
+  if(cb)cb.textContent=t('confirmBtn');
+  const ids={
+    'cartLabel':'cartLabel',
+    'tab-order':'orderTab','tab-orders':'ordersTab','tab-receipt':'receiptTab',
+    'tab-summary':'summaryTab','tab-menu':'menuTab','tab-yui':'yuiTab'
+  };
+  Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=t(key);});
+  const on=document.getElementById('orderNote');if(on)on.placeholder=t('orderNote');
+  // Re-render entire current page so all text updates
+  renderCurrent();
+  // Also update cart items display
+  renderCartItems();
+}
+function switchTab(name,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  ({order:renderOrderPage,orders:renderOrdersPage,receipt:renderReceiptPage,summary:()=>renderSummaryPage(summaryMode),menu:renderMenuPage,yui:renderYuiPage})[name]?.();
+}
+function renderCurrent(){
+  const name=document.querySelector('.page.active')?.id.replace('page-','');
+  ({order:renderOrderPage,orders:renderOrdersPage,receipt:renderReceiptPage,summary:()=>renderSummaryPage(summaryMode),menu:renderMenuPage,yui:renderYuiPage})[name]?.();
+}
+
+/* ── AI IMAGE GEN ── */
+async function genImg(id,name){
+  if(imgCache[id])return imgCache[id];
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,messages:[{role:'user',content:`Create a minimal flat SVG icon (viewBox="0 0 60 60") representing "${name}" drink. Return ONLY the SVG tag, no explanation, max 500 chars. Use rich colors.`}]})});
+    const d=await r.json();
+    const txt=d.content?.[0]?.text||'';
+    const m=txt.match(/<svg[\s\S]*?<\/svg>/i);
+    if(m){
+      const src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(m[0])));
+      imgCache[id]=src;
+      try{localStorage.setItem('cafe420_imgs',JSON.stringify(imgCache));}
+      catch(e){
+        // localStorage full — clear oldest half and retry
+        const keys=Object.keys(imgCache);
+        keys.slice(0,Math.floor(keys.length/2)).forEach(k=>delete imgCache[k]);
+        imgCache[id]=src;
+        try{localStorage.setItem('cafe420_imgs',JSON.stringify(imgCache));}catch{}
+      }
+      return src;
+    }
+  }catch{}
+  return null;
+}
+function getImg(item){return imgCache[item.id]||null}
+
+/* ── DAILY ORDER NUMBER ── */
+function getDailyNum(){
+  const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\//g,'-');
+  const nums=orders.filter(o=>o.date===today).map(o=>{const m=o.id.match(/#(\d+)/);return m?parseInt(m[1]):0;});
+  return(nums.length?Math.max(...nums):0)+1;
+}
+
+/* ── ORDER PAGE ── */
+function renderOrderPage(){
+  const cats=[...new Set(menuData.map(m=>m.cat))];
+  let h=`
+  <div class="cust-panel-v2">
+    <div class="cust-title">${t('custTitle')}</div>
+    <div class="gender-row-h">
+      <div class="gender-card-h male${custState.malePax>0?' active':''}">
+        <span class="gc-h-label">${t('male')}</span>
+        <div class="gc-h-controls">
+          <button class="gc-h-btn" onclick="changePax('m',-1)">−</button>
+          <span class="gc-h-num" id="malePaxDisplay">${custState.malePax}</span>
+          <button class="gc-h-btn" onclick="changePax('m',1)">+</button>
+        </div>
+      </div>
+      <div class="gender-card-h female${custState.femalePax>0?' active':''}">
+        <span class="gc-h-label">${t('female')}</span>
+        <div class="gc-h-controls">
+          <button class="gc-h-btn" onclick="changePax('f',-1)">−</button>
+          <span class="gc-h-num" id="femalePaxDisplay">${custState.femalePax}</span>
+          <button class="gc-h-btn" onclick="changePax('f',1)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="nat-label" style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">${t('nationality')}</div>
+    <div class="nat-row-compact">
+      ${NATS.map(n=>`<button class="nat-btn-sm${custState.nationality===n?' active':''}" data-nat="${n}" onclick="selectNat(this.dataset.nat)">${n}</button>`).join('')}
+    </div>
+    <div class="nat-label" style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 6px">ชำระเงิน</div>
+    <div class="pay-row">
+      <button class="pay-btn cash${custState.payMethod==='cash'?' active':''}" onclick="selectPay('cash')">
+        <span class="pay-icon">💵</span><span class="pay-label">Cash</span>
+      </button>
+      <button class="pay-btn qr${custState.payMethod==='qr'?' active':''}" onclick="selectPay('qr')">
+        <span class="pay-icon">📱</span><span class="pay-label">QR</span>
+      </button>
+      <button class="pay-btn yui${custState.payMethod==='yui'?' active':''}" onclick="selectPay('yui')">
+        <span class="pay-icon">🌸</span><span class="pay-label">Yu-i San</span>
+      </button>
+    </div>
+  </div>
+  <div class="addon-bar">
+    <span class="addon-bar-label">✨ ${t('customLabel')}</span>
+    ${ADDONS.map(a=>`<button class="addon-pill${activeAddons[a.id]?' on':''}" id="adn-${a.id}" onclick="toggleAddon('${a.id}')">${a.emoji} ${t(a.key)} <span class="addon-extra">+฿${a.price}</span></button>`).join('')}
+    <span id="addon-tot" style="font-size:11px;color:var(--accent2);font-weight:700"> </span>
+  </div>
+  <p class="hint">💡 ${t('hint')}</p>`;
+
+  cats.forEach(cat=>{
+    const items=menuData.filter(m=>m.cat===cat);
+    const col=CAT_COLOR[cat]||'#7c4dbd';
+    const hex=col.replace('#','');
+    h+=`<div class="sec-title"><span style="width:8px;height:8px;border-radius:50%;background:${col};display:inline-block;flex-shrink:0"></span> ${cat}<button class="cat-add-btn" onclick="openQA('${cat}')" title="เพิ่มเมนูใน ${cat}">＋</button></div><div class="menu-grid">`;
+    items.forEach(item=>{
+      const img=getImg(item);
+      // Placeholder: colored gradient with item name, no emoji
+      const r=parseInt(col.slice(1,3)||'7c',16)||124;
+      const g=parseInt(col.slice(3,5)||'4d',16)||77;
+      const b2=parseInt(col.slice(5,7)||'bd',16)||189;
+      const lighter=`rgba(${r},${g},${b2},0.12)`;
+      const darker=`rgba(${r},${g},${b2},0.28)`;
+      const abbrev=item.name.split(' ').map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+      const placeholder=`<div style="width:100%;height:100%;background:linear-gradient(145deg,${lighter},${darker});display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden"><div style="width:36px;height:36px;border-radius:50%;background:rgba(${r},${g},${b2},0.25);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:rgba(${r},${g},${b2},0.8);letter-spacing:-.5px">${abbrev}</div></div>`;
+      const imgH=img?`<img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block" alt="${item.name}">`:`<div class="img-skeleton">${placeholder}</div>`;
+      // Price display — no emoji, colored text
+      // Normalize tempMode in case of legacy data
+      const tm=item.tempMode||(item.hasTemp?(item.priceIce?'both':'hot'):(item.priceIce?'ice':'none'));
+      const pd=tm==='both'
+        ?`<span class="price-hot">฿${item.price}</span><span class="price-ice">฿${item.priceIce}</span>`
+        :tm==='hot'?`<span class="price-hot">฿${item.price}</span>`
+        :tm==='ice'?`<span class="price-ice">฿${item.priceIce||item.price}</span>`
+        :`<span class="price-single">฿${item.price}</span>`;
+      if(tm==='both'){
+        h+=`<div><div class="menu-card has-temp" data-item-id="${item.id}"><div class="drink-img-wrap">${imgH}</div><div class="card-body"><div class="card-name">${item.name}</div><div class="card-price">${pd}</div></div></div>
+        <div class="temp-row">
+          <button class="temp-btn hot-btn" onclick="addToCart('${item.id}','hot')">${t('hot')}<span class="temp-price hot-price">฿${item.price}</span></button>
+          <button class="temp-btn ice-btn" onclick="addToCart('${item.id}','ice')">${t('ice')}<span class="temp-price ice-price">฿${item.priceIce||'?'}</span></button>
+        </div></div>`;
+      } else if(tm==='hot'){
+        h+=`<div class="menu-card" onclick="addToCart('${item.id}')" data-item-id="${item.id}"><div class="drink-img-wrap">${imgH}</div><div class="card-body"><div class="card-name">${item.name}</div><div class="card-price">${pd}</div></div></div>`;
+      } else if(tm==='ice'){
+        h+=`<div class="menu-card" onclick="addToCart('${item.id}')" data-item-id="${item.id}"><div class="drink-img-wrap">${imgH}</div><div class="card-body"><div class="card-name">${item.name}</div><div class="card-price">${pd}</div></div></div>`;
+      } else {
+        h+=`<div class="menu-card" onclick="addToCart('${item.id}')" data-item-id="${item.id}"><div class="drink-img-wrap">${imgH}</div><div class="card-body"><div class="card-name">${item.name}</div><div class="card-price">${pd}</div></div></div>`;
+      }
+    });
+    h+='</div>';
+  });
+  document.getElementById('page-order').innerHTML=h;
+  // Lazy AI image gen
+  menuData.forEach(async item=>{
+    if(!imgCache[item.id]){
+      const src=await genImg(item.id,item.name);
+      if(src) document.querySelectorAll(`[data-item-id="${item.id}"] .drink-img-wrap`).forEach(w=>{w.innerHTML=`<img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block" alt="${item.name}">`;});
+    }
+  });
+}
+
+/* ── CUSTOMER ── */
+function changePax(g,d){
+  if(g==='m'){
+    custState.malePax=Math.max(0,custState.malePax+d);
+    const el=document.getElementById('malePaxDisplay');if(el)el.textContent=custState.malePax;
+    document.querySelector('.gender-card-h.male')?.classList.toggle('active',custState.malePax>0);
+  } else {
+    custState.femalePax=Math.max(0,custState.femalePax+d);
+    const el=document.getElementById('femalePaxDisplay');if(el)el.textContent=custState.femalePax;
+    document.querySelector('.gender-card-h.female')?.classList.toggle('active',custState.femalePax>0);
+  }
+}
+function selectNat(n){
+  custState.nationality=custState.nationality===n?null:n;
+  document.querySelectorAll('[data-nat]').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-nat')===n && custState.nationality===n);
+  });
+}
+function selectPay(m){
+  custState.payMethod=custState.payMethod===m?null:m;
+  document.querySelectorAll('.pay-btn').forEach(b=>{
+    b.classList.toggle('active',false);
+  });
+  if(custState.payMethod){
+    document.querySelector('.pay-btn.'+m)?.classList.add('active');
+  }
+}
+
+/* ── ADDON ── */
+function toggleAddon(id){
+  activeAddons[id]=!activeAddons[id];
+  document.getElementById('adn-'+id)?.classList.toggle('on',!!activeAddons[id]);
+  const extra=ADDONS.filter(a=>activeAddons[a.id]).reduce((s,a)=>s+a.price,0);
+  const lbl=ADDONS.filter(a=>activeAddons[a.id]).map(a=>t(a.key)).join(', ');
+  const el=document.getElementById('addon-tot');
+  if(el)el.textContent=extra>0?`+฿${extra} (${lbl})`:' ';
+}
+
+/* ── CART ── */
+function addToCart(id,temp){
+  const item=menuData.find(m=>m.id===id);if(!item)return;
+  const _tm=item.tempMode||(item.hasTemp?(item.priceIce?'both':'hot'):'none');
+  const base=temp==='ice'?(item.priceIce||item.price):_tm==='ice'?(item.priceIce||item.price):item.price;
+  const lbl=temp==='hot'?` (${t('hot')})`:temp==='ice'?` (${t('ice')})`:' ';
+  const addonList=ADDONS.filter(a=>activeAddons[a.id]);
+  const addonPrice=addonList.reduce((s,a)=>s+a.price,0);
+  const addonStr=addonList.map(a=>t(a.key)).join(', ');
+  const key=id+(temp||'')+'_'+addonList.map(a=>a.id).sort().join('_');
+  const ex=cart.find(c=>c.key===key);
+  if(ex){ex.qty++;}else cart.push({key,id,name:item.name+lbl.trimEnd(),price:base+addonPrice,basePrice:base,addonPrice,addonStr,qty:1,emoji:item.emoji});
+  updateCart();
+  showToast(`${item.emoji} ${item.name}${lbl.trimEnd()}${addonStr?' +'+addonStr:''}`);
+}
+function updateCart(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent='฿'+total;
+  renderCartItems();
+  const h=document.getElementById('cartHint');
+  if(h)h.textContent=count?`รายการ: ${count}  •  รวม: ฿${total}`:'';
+}
+function renderCartItems(){
+  const el=document.getElementById('cartItems');
+  if(!cart.length){el.innerHTML=`<p style="font-size:13px;color:var(--muted);padding:10px 0">ยังไม่มีรายการ</p>`;return;}
+  el.innerHTML=cart.map(c=>`<div class="cart-row">
+    <span style="font-size:20px;flex-shrink:0">${c.emoji}</span>
+    <div class="cart-row-info"><div class="cart-row-name">${c.name}</div>${c.addonStr?`<div class="cart-row-addon">✨ ${c.addonStr} (+฿${c.addonPrice})</div>`:''}</div>
+    <div class="qty-box">
+      <button class="qty-btn" onclick="changeQty('${c.key}',-1)">−</button>
+      <span style="font-size:14px;font-weight:800;min-width:20px;text-align:center">${c.qty}</span>
+      <button class="qty-btn" onclick="changeQty('${c.key}',1)">+</button>
+    </div>
+    <span class="cart-row-price">฿${c.price*c.qty}</span>
+  </div>`).join('');
+}
+function changeQty(key,d){
+  const i=cart.findIndex(c=>c.key===key);if(i<0)return;
+  cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);
+  updateCart();
+}
+function toggleCart(){
+  const d=document.getElementById('cartDrawer');
+  d.classList.toggle('open');
+  if(d.classList.contains('open'))renderCartItems();
+}
+function confirmOrder(){
+  if(!cart.length)return;
+  const note=document.getElementById('orderNote').value;
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const today=new Date().toLocaleDateString('th-TH',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\//g,'-');
+  const num=getDailyNum();
+  const order={id:`#${String(num).padStart(3,'0')}`,fullId:'ORD-'+Date.now(),date:today,time:new Date().toISOString(),timeStr:new Date().toLocaleString('th-TH'),items:cart.map(c=>({...c})),note,total,customer:{malePax:custState.malePax,femalePax:custState.femalePax,pax:custState.malePax+custState.femalePax,nationality:custState.nationality},payMethod:custState.payMethod||'cash',yuiChecked:custState.payMethod==='yui'};
+  orders.unshift(order);
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  sendToSheets(order);
+  sbSaveOrder(order); // save to Supabase
+  cart=[];document.getElementById('orderNote').value='';
+  document.getElementById('cartDrawer').classList.remove('open');
+  updateCart();showToast(t('toastConfirm'));
+}
+
+/* ── ORDERS PAGE ── */
+function renderOrdersPage(){
+  const su=localStorage.getItem('cafe420_sheet_url')||'';
+  const sc=!!su;
+  let h=`
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span style="font-size:13px;color:var(--muted);font-weight:600">${orders.length} ${t('orders')}</span>
+    <div class="view-toggle">
+      <button class="view-btn${ordersView==='card'?' active':''}" onclick="setOrdersView('card')">Card</button>
+      <button class="view-btn${ordersView==='table'?' active':''}" onclick="setOrdersView('table')">Table</button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button class="tool-btn" style="background:var(--accent);color:#fff;border-color:var(--accent)" onclick="sbSyncAll()">☁ Sync Supabase</button>
+    <button class="tool-btn" onclick="exportJSON()">⬇ ${t('exportJson')}</button>
+    <button class="tool-btn" onclick="exportCSV()">📄 ${t('exportCsv')}</button>
+    <label class="tool-btn" style="cursor:pointer">⬆ ${t('importFile')}<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+    <label class="tool-btn" style="cursor:pointer">📂 ${t('importCsv')}<input type="file" accept=".csv" style="display:none" onchange="importCSV(event)"></label>
+  </div>`;
+  if(!orders.length){h+=`<div class="no-data">${t('noData')}</div>`;}
+  else if(ordersView==='table'){
+    h+=`<div class="orders-table-wrap"><table class="orders-table">
+      <tr><th>ออเดอร์</th><th>วันที่</th><th>ลูกค้า</th><th>รายการ</th><th>หมายเหตุ</th><th>ชำระ</th><th style="text-align:right">ยอด</th><th></th></tr>
+      ${orders.map(o=>{
+        const c=o.customer||{};
+        const ct=(c.malePax||c.femalePax)?`ชาย${c.malePax||0} หญิง${c.femalePax||0}${c.nationality?' '+c.nationality:''}`:'-';
+        return`<tr><td style="font-weight:800;color:var(--accent)">${o.id}</td><td style="font-size:11px;color:var(--muted)">${o.date||''}</td><td style="font-size:11px">${ct}</td><td style="font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.items.map(i=>i.name+'×'+i.qty).join(', ')}</td><td style="font-size:11px;color:var(--muted)">${o.note||'-'}</td><td style="font-size:11px">${o.payMethod==='yui'?'Yu-i San':o.payMethod==='qr'?'QR':'Cash'}</td><td style="text-align:right;font-weight:800;color:var(--accent)">฿${o.total}</td><td style="white-space:nowrap"><button class="btn-sm" style="padding:5px 8px;font-size:11px" onclick="openEditOrder('${o.fullId||o.id}')">✏️</button> <button class="btn-sm btn-danger" style="padding:5px 8px;font-size:11px" onclick="deleteOrder('${o.fullId||o.id}')">🗑</button></td></tr>`;
+      }).join('')}
+    </table></div>`;
+  } else {
+    orders.forEach(o=>{
+      const c=o.customer||{};
+      const mP=c.malePax||0,fP=c.femalePax||0;
+      const custH=(mP+fP)>0?`<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:5px">${mP>0?`<span class="cust-badge male">ชาย ${mP}</span>`:''}${fP>0?`<span class="cust-badge female">หญิง ${fP}</span>`:''}${c.nationality?`<span class="cust-badge" style="background:var(--light);color:var(--muted)">${c.nationality}</span>`:''}</div>`:'';
+      const payLabel=o.payMethod==='qr'?'QR':o.payMethod==='yui'?'Yu-i San':'Cash';
+      const payCls=o.payMethod==='qr'?'yui-pay-qr':o.payMethod==='yui'?'yui-pay-yui':'yui-pay-cash';
+      const payBadge=`<span class="${payCls} yui-pay-badge">${payLabel}</span>`;
+      const items=o.items.map(i=>`${i.emoji||''}${i.name}×${i.qty}${i.addonStr?' ['+i.addonStr+']':''}`).join(', ');
+      h+=`<div class="order-card"><div class="order-head"><div><div class="order-id">${o.id} <span style="font-size:11px;color:var(--muted);font-weight:400">${o.date||''}</span></div><div class="order-time">${o.timeStr||''}</div></div><div class="order-amt">฿${o.total}</div></div>${custH}<div class="order-items-txt">${items}</div>${payBadge}${o.note?`<div style="font-size:11px;color:var(--muted);font-style:italic;margin-bottom:4px">📝 ${o.note}</div>`:''}<div class="order-acts"><button class="btn-sm" style="padding:5px 8px" onclick="moveOrder('${o.fullId||o.id}',-1)" title="เลื่อนขึ้น">↑</button><button class="btn-sm" style="padding:5px 8px" onclick="moveOrder('${o.fullId||o.id}',1)" title="เลื่อนลง">↓</button><button class="btn-sm" onclick="openEditOrder('${o.fullId||o.id}')">✏️ ${t('editMenu')}</button><button class="btn-sm btn-danger" onclick="deleteOrder('${o.fullId||o.id}')">🗑 ${t('deleteMenu')}</button></div></div>`;
+    });
+  }
+  // Google Sheets bar at bottom
+  h+=`<div class="sheets-bar">
+    <div class="sheets-status"><div class="sheets-dot${sc?' connected':''}"></div><span style="color:${sc?'#34a853':'var(--muted)'}"><b>Google Sheets</b> ${sc?'เชื่อมแล้ว':'ยังไม่ได้เชื่อม'}</span></div>
+    ${sc?`<button class="sheets-btn sync" onclick="syncSheets()">Sync ทั้งหมด</button><button class="sheets-btn disconnect" onclick="disconnectSheets()">ยกเลิก</button>`
+        :`<input class="sheets-url-input" id="sheetUrlInput" placeholder="วาง Web App URL จาก Apps Script..."><button class="sheets-btn connect" onclick="connectSheets()">เชื่อมต่อ</button>`}
+  </div>`;
+  document.getElementById('page-orders').innerHTML=h;
+}
+function setOrdersView(v){ordersView=v;renderOrdersPage()}
+
+/* ── SUMMARY PAGE ── */
+function renderSummaryPage(mode){
+  summaryMode=mode||summaryMode;
+  const now=new Date();
+  let filtered=orders;
+  if(summaryMode==='today')filtered=orders.filter(o=>{try{return new Date(o.time).toDateString()===now.toDateString()}catch{return false}});
+  else if(summaryMode==='week'){const wa=new Date(now-7*864e5);filtered=orders.filter(o=>{try{return new Date(o.time)>=wa}catch{return false}});}
+  const total=filtered.reduce((s,o)=>s+o.total,0);
+  const avg=filtered.length?Math.round(total/filtered.length):0;
+  const itemCnt={},itemRev={};
+  filtered.forEach(o=>o.items.forEach(i=>{itemCnt[i.name]=(itemCnt[i.name]||0)+i.qty;itemRev[i.name]=(itemRev[i.name]||0)+i.price*i.qty;}));
+  const sortedItems=Object.entries(itemCnt).sort((a,b)=>b[1]-a[1]);
+  const catTotal={},catQty={};
+  filtered.forEach(o=>o.items.forEach(i=>{const m=menuData.find(md=>md.id===i.id);const cat=m?m.cat:'OTHER';catTotal[cat]=(catTotal[cat]||0)+i.price*i.qty;catQty[cat]=(catQty[cat]||0)+i.qty;}));
+  const natCount={};let mCnt=0,fCnt=0,pax=0;
+  filtered.forEach(o=>{const c=o.customer||{};mCnt+=c.malePax||0;fCnt+=c.femalePax||0;pax+=(c.pax||0);if(c.nationality&&(c.malePax||c.femalePax))natCount[c.nationality]=(natCount[c.nationality]||0)+(c.malePax||0)+(c.femalePax||0);});
+  const dailyMap={};
+  filtered.forEach(o=>{const d=o.date||'?';if(!dailyMap[d])dailyMap[d]={total:0,count:0,male:0,female:0};dailyMap[d].total+=o.total;dailyMap[d].count++;dailyMap[d].male+=(o.customer?.malePax||0);dailyMap[d].female+=(o.customer?.femalePax||0);});
+  const dailyArr=Object.entries(dailyMap).sort((a,b)=>a[0].localeCompare(b[0]));
+
+  let h=`<div class="date-tabs">
+    <button class="date-tab${summaryMode==='today'?' active':''}" onclick="renderSummaryPage('today')">${t('today')}</button>
+    <button class="date-tab${summaryMode==='week'?' active':''}" onclick="renderSummaryPage('week')">${t('week')}</button>
+    <button class="date-tab${summaryMode==='all'?' active':''}" onclick="renderSummaryPage('all')">${t('allTime')}</button>
+  </div>
+  <div class="summary-hero">
+    <div class="hero-card"><div class="hero-num">฿${total.toLocaleString()}</div><div class="hero-label">ยอดขาย</div></div>
+    <div class="hero-card"><div class="hero-num">${filtered.length}</div><div class="hero-label">ออเดอร์</div></div>
+    <div class="hero-card"><div class="hero-num">฿${avg}</div><div class="hero-label">เฉลี่ย/บิล</div></div>
+  </div>`;
+
+  if(summaryMode==='today'){
+    // Customer stats
+    if(pax>0){
+      h+=`<div class="chart-wrap"><div class="chart-title">ข้อมูลลูกค้า</div>
+        <div style="display:flex;gap:8px;margin-bottom:10px">
+          <div style="flex:1;background:#e8f3fd;border-radius:10px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--male)">${mCnt}</div><div style="font-size:11px;color:var(--male);font-weight:600">ชาย</div></div>
+          <div style="flex:1;background:#fde8f2;border-radius:10px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--female)">${fCnt}</div><div style="font-size:11px;color:var(--female);font-weight:600">หญิง</div></div>
+          <div style="flex:1;background:var(--light);border-radius:10px;padding:10px;text-align:center"><div style="font-size:20px;font-weight:800;color:var(--accent)">${mCnt+fCnt}</div><div style="font-size:11px;color:var(--muted);font-weight:600">รวม</div></div>
+        </div>`;
+      const sn=Object.entries(natCount).sort((a,b)=>b[1]-a[1]);
+      if(sn.length)h+=`<div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px">สัญชาติ</div><div class="nat-summary">${sn.map(([n,c])=>`<div class="nat-badge">${n} <b>${c}</b></div>`).join('')}</div>`;
+      h+='</div>';
+    }
+    // Category
+    const ca=Object.entries(catTotal).sort((a,b)=>b[1]-a[1]);
+    if(ca.length)h+=`<div class="chart-wrap"><div class="chart-title">ยอดแยกหมวดหมู่</div><div class="cat-grid">${ca.map(([cat,v])=>`<div class="cat-card"><div style="width:32px;height:32px;border-radius:8px;background:${CAT_COLOR[cat]||'#7c4dbd'}22;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:${CAT_COLOR[cat]||'#7c4dbd'}">${cat.slice(0,2)}</div><div><div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase">${cat}</div><div style="font-size:16px;font-weight:900;color:var(--accent)">฿${v.toLocaleString()}</div><div style="font-size:10px;color:var(--muted)">${catQty[cat]||0} ชิ้น</div></div></div>`).join('')}</div></div>`;
+    // Top items
+    if(sortedItems.length){
+      h+=`<div class="chart-wrap"><div class="chart-title">รายการขายดี</div>`;
+      const mxQ=sortedItems[0][1];
+      sortedItems.slice(0,8).forEach(([name,qty],i)=>h+=`<div class="bar-row"><span class="bar-rank">${i+1}</span><span class="bar-name" title="${name}">${name}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round(qty/mxQ*100)}%"></div></div><span class="bar-qty">${qty}</span></div>`);
+      h+='</div>';
+    }
+    // Recent orders
+    h+=`<div class="chart-wrap"><div class="chart-title">ออเดอร์ล่าสุด</div><div style="overflow-x:auto"><table class="orders-table" style="border:none"><tr><th>ออเดอร์</th><th>เวลา</th><th>ลูกค้า</th><th style="text-align:right">ยอด</th></tr>${filtered.slice(0,15).map(o=>{const c=o.customer||{};const ct=(c.malePax||c.femalePax)?`ชาย${c.malePax||0} หญิง${c.femalePax||0}`:'-';return`<tr><td style="font-weight:800;color:var(--accent)">${o.id}</td><td style="font-size:11px;color:var(--muted)">${o.timeStr||''}</td><td style="font-size:11px">${ct}</td><td style="text-align:right;font-weight:800;color:var(--accent)">฿${o.total}</td></tr>`;}).join('')}</table></div></div>`;
+  } else {
+    // Excel tables for week/all
+    // Table 1: Daily
+    h+=`<div class="chart-wrap"><div class="chart-title">สรุปยอดรายวัน</div><div style="overflow-x:auto"><table class="xl-table"><thead><tr><th>วันที่</th><th class="num">ออเดอร์</th><th class="num">ยอดรวม (฿)</th><th class="num">เฉลี่ย/บิล</th><th class="num">ชาย</th><th class="num">หญิง</th></tr></thead><tbody>${dailyArr.map(([d,v],i)=>`<tr class="${i%2?'xl-alt':''}"><td class="xl-date">${d}</td><td class="num">${v.count}</td><td class="num xl-money">฿${v.total.toLocaleString()}</td><td class="num">฿${Math.round(v.total/(v.count||1))}</td><td class="num xl-male">${v.male||'-'}</td><td class="num xl-female">${v.female||'-'}</td></tr>`).join('')}</tbody><tfoot><tr class="xl-total"><td>รวม</td><td class="num">${filtered.length}</td><td class="num xl-money">฿${total.toLocaleString()}</td><td class="num">฿${avg}</td><td class="num xl-male">${mCnt||'-'}</td><td class="num xl-female">${fCnt||'-'}</td></tr></tfoot></table></div></div>`;
+    // Table 2: Items
+    if(sortedItems.length){
+      const gQ=sortedItems.reduce((s,[,q])=>s+q,0),gR=Object.values(itemRev).reduce((s,v)=>s+v,0);
+      h+=`<div class="chart-wrap"><div class="chart-title">สรุปรายการเมนู</div><div style="overflow-x:auto"><table class="xl-table"><thead><tr><th>เมนู</th><th class="num">จำนวน</th><th class="num">% ออเดอร์</th><th class="num">รายได้ (฿)</th><th class="num">% รายได้</th><th class="num">เฉลี่ย/ชิ้น</th></tr></thead><tbody>${sortedItems.map(([name,qty],i)=>{const rev=itemRev[name]||0;return`<tr class="${i%2?'xl-alt':''}"><td class="xl-name">${name}</td><td class="num">${qty}</td><td class="num xl-pct">${gQ>0?((qty/gQ)*100).toFixed(1):0}%</td><td class="num xl-money">฿${rev.toLocaleString()}</td><td class="num xl-pct">${gR>0?((rev/gR)*100).toFixed(1):0}%</td><td class="num">฿${qty?Math.round(rev/qty):0}</td></tr>`;}).join('')}</tbody><tfoot><tr class="xl-total"><td>รวม</td><td class="num">${gQ}</td><td class="num">100%</td><td class="num xl-money">฿${gR.toLocaleString()}</td><td class="num">100%</td><td class="num">฿${gQ?Math.round(gR/gQ):0}</td></tr></tfoot></table></div></div>`;
+    }
+    // Table 3: Category
+    const ca2=Object.entries(catTotal).sort((a,b)=>b[1]-a[1]);
+    if(ca2.length){const gC=ca2.reduce((s,[,v])=>s+v,0);h+=`<div class="chart-wrap"><div class="chart-title">สรุปยอดแยกหมวดหมู่</div><div style="overflow-x:auto"><table class="xl-table"><thead><tr><th>หมวดหมู่</th><th class="num">จำนวน (ชิ้น)</th><th class="num">ยอดรวม (฿)</th><th class="num">% รายได้</th></tr></thead><tbody>${ca2.map(([cat,v],i)=>`<tr class="${i%2?'xl-alt':''}"><td class="xl-name">${cat}</td><td class="num">${catQty[cat]||0}</td><td class="num xl-money">฿${v.toLocaleString()}</td><td class="num xl-pct">${gC>0?((v/gC)*100).toFixed(1):0}%</td></tr>`).join('')}</tbody><tfoot><tr class="xl-total"><td>รวม</td><td class="num">${Object.values(catQty).reduce((s,v)=>s+v,0)}</td><td class="num xl-money">฿${gC.toLocaleString()}</td><td class="num">100%</td></tr></tfoot></table></div></div>`;}
+    // Table 4: Nationality
+    const sn2=Object.entries(natCount).sort((a,b)=>b[1]-a[1]);
+    if(sn2.length){const gN=sn2.reduce((s,[,v])=>s+v,0);h+=`<div class="chart-wrap"><div class="chart-title">สรุปสัญชาติลูกค้า</div><div style="overflow-x:auto"><table class="xl-table"><thead><tr><th>สัญชาติ</th><th class="num">จำนวน (คน)</th><th class="num">% ลูกค้า</th></tr></thead><tbody>${sn2.map(([n,cnt],i)=>`<tr class="${i%2?'xl-alt':''}"><td>${n}</td><td class="num">${cnt}</td><td class="num xl-pct">${gN>0?((cnt/gN)*100).toFixed(1):0}%</td></tr>`).join('')}</tbody><tfoot><tr class="xl-total"><td>รวม</td><td class="num">${gN}</td><td class="num">100%</td></tr></tfoot></table></div></div>`;}
+  }
+  document.getElementById('page-summary').innerHTML=h;
+}
+
+/* ── MENU PAGE ── */
+function renderMenuPage(){
+  const cats=[...new Set(menuData.map(m=>m.cat))];
+  let h=`<div class="sec-title">${t('addItem')}</div>
+  <div class="edit-form">
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">ชื่อเมนู</label><input class="form-input" id="nName" placeholder=t('addName')></div>
+      <div class="form-group"><label class="form-label">หมวดหมู่</label><select class="form-input" id="nCat">${cats.map(c=>`<option>${c}</option>`).join('')}<option value="__new__">+ หมวดใหม่</option></select></div>
+      <div class="form-group" style="grid-column:1/-1"><label class="form-label">${t('addNewCat')} (ถ้าเลือก +)</label><input class="form-input" id="nCatNew" placeholder="เช่น JUICE"></div>
+      <div style="grid-column:1/-1"><label class="form-label" style="margin-bottom:6px;display:block">${t('addPriceType')}</label>
+        <div class="temp-toggle-row">
+          <button class="temp-toggle-btn${newTempMode==='none'?' active':''}" onclick="setNewTemp('none')">฿ ราคาเดียว</button>
+          <button class="temp-toggle-btn${newTempMode==='hot'?' active':''}" onclick="setNewTemp('hot')">ร้อน</button>
+          <button class="temp-toggle-btn${newTempMode==='ice'?' active':''}" onclick="setNewTemp('ice')">เย็น</button>
+          <button class="temp-toggle-btn${newTempMode==='both'?' active':''}" onclick="setNewTemp('both')">${t('both')}</button>
+        </div>
+      </div>
+      ${newTempMode==='none'?`<div class="form-group" style="grid-column:1/-1"><label class="form-label">ราคา (฿)</label><input class="form-input" id="nPrice" type="number" inputmode="numeric"></div>`:''}
+      ${newTempMode==='hot'||newTempMode==='both'?`<div class="form-group"><label class="form-label">ราคาร้อน (฿)</label><input class="form-input" id="nPrice" type="number" inputmode="numeric"></div>`:''}
+      ${newTempMode==='ice'||newTempMode==='both'?`<div class="form-group"><label class="form-label">ราคาเย็น (฿)</label><input class="form-input" id="nPriceIce" type="number" inputmode="numeric"></div>`:''}
+      <label class="img-upload-btn"><span>${t('uploadImg')} (AI auto-gen)</span><input type="file" accept="image/*" style="display:none" onchange="handleUpload('__new__',event)"></label>
+    </div>
+    <button class="add-btn" onclick="addMenuItem()">+ ${t('saveMenu')}</button>
+  </div>
+  <div class="sec-title" style="margin-top:16px">${t('allItems')} (${menuData.length})</div>`;
+  cats.forEach(cat=>{
+    const col=CAT_COLOR[cat]||'var(--accent)';
+    h+=`<div class="cat-label-mg" style="color:${col}">${CAT_EMOJI[cat]||''} ${cat}</div>`;
+    menuData.filter(m=>m.cat===cat).forEach(item=>{
+      const img=getImg(item);
+      const thumb=img?`<img src="${img}" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:`<span>${item.emoji}</span>`;
+      const priceStr=item.tempMode==='both'?`฿${item.price} | ฿${item.priceIce}`:item.tempMode==='ice'?`฿${item.priceIce||item.price}`:`฿${item.price}`;
+      h+=`<div class="menu-list-item"><div class="ml-img">${thumb}</div><div class="ml-info"><div class="ml-name">${item.name}</div><div class="ml-price">${priceStr} ${item.tempMode==='both'?'<span class="badge-hi">H/I</span>':''}</div></div><label class="btn-sm" style="cursor:pointer">🖼️<input type="file" accept="image/*" style="display:none" onchange="handleUpload('${item.id}',event)"></label><button class="btn-sm" onclick="genImgForItem('${item.id}')">🎨</button><button class="btn-sm" onclick="openEditMenu('${item.id}')">✏️</button><button class="btn-sm btn-danger" onclick="deleteMenuItem('${item.id}')">🗑</button></div>`;
+    });
+  });
+  document.getElementById('page-menu').innerHTML=h;
+}
+function setNewTemp(m){newTempMode=m;renderMenuPage()}
+function handleUpload(id,ev){
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{imgCache[id]=e.target.result;localStorage.setItem('cafe420_imgs',JSON.stringify(imgCache));renderMenuPage();showToast('✓ อัปโหลดรูปแล้ว');};
+  r.readAsDataURL(file);
+}
+async function genImgForItem(id){
+  const item=menuData.find(m=>m.id===id);if(!item)return;
+  showToast('🎨 กำลังเจนรูป...');delete imgCache[id];
+  const src=await genImg(id,item.name);
+  if(src){renderMenuPage();showToast('✓ เจนรูปเสร็จ');}else showToast('⚠ เจนรูปไม่ได้');
+}
+function addMenuItem(){
+  const name=document.getElementById('nName').value.trim();if(!name)return;
+  const price=parseInt(document.getElementById('nPrice')?.value)||0;
+  const priceIce=parseInt(document.getElementById('nPriceIce')?.value)||null;
+  const catSel=document.getElementById('nCat').value;
+  const catNew=document.getElementById('nCatNew').value.trim().toUpperCase();
+  const cat=catSel==='__new__'&&catNew?catNew:catSel;
+  const id='m'+Date.now();
+  menuData.push({id,name,cat,emoji:'☕',price:newTempMode==='ice'?(priceIce||price):price,priceIce:newTempMode==='both'?priceIce:null,tempMode:newTempMode});
+  saveMenu();genImg(id,name).then(src=>{if(src)renderMenuPage();});
+  showToast(t('toastSave'));renderMenuPage();
+}
+function deleteMenuItem(id){menuData=menuData.filter(m=>m.id!==id);saveMenu();renderMenuPage();showToast(t('toastDelete'));}
+function openEditMenu(id){
+  const item=menuData.find(m=>m.id===id);if(!item)return;
+  editingId=id;
+  document.getElementById('modalTitle').textContent='แก้ไข: '+item.name;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">ชื่อเมนู</label><input class="form-input" id="em_name" value="${item.name}"></div>
+      <div class="form-group"><label class="form-label">หมวดหมู่</label><input class="form-input" id="em_cat" value="${item.cat}"></div>
+      <div style="grid-column:1/-1"><label class="form-label" style="margin-bottom:6px;display:block">ประเภทราคา</label>
+        <div class="temp-toggle-row">
+          <button class="temp-toggle-btn${item.tempMode==='none'?' active':''}" onclick="setEditTemp('none')">ราคาเดียว</button>
+          <button class="temp-toggle-btn${item.tempMode==='hot'?' active':''}" onclick="setEditTemp('hot')">ร้อน</button>
+          <button class="temp-toggle-btn${item.tempMode==='ice'?' active':''}" onclick="setEditTemp('ice')">เย็น</button>
+          <button class="temp-toggle-btn${item.tempMode==='both'?' active':''}" onclick="setEditTemp('both')">ร้อน & เย็น</button>
+        </div>
+      </div>
+      <div class="form-group" id="ep_hot"${item.tempMode==='ice'?' style="display:none"':''}><label class="form-label">ราคาร้อน (฿)</label><input class="form-input" id="em_price" type="number" inputmode="numeric" value="${item.price}"></div>
+      <div class="form-group" id="ep_ice"${item.tempMode==='hot'||item.tempMode==='none'?' style="display:none"':''}><label class="form-label">ราคาเย็น (฿)</label><input class="form-input" id="em_priceIce" type="number" inputmode="numeric" value="${item.priceIce||''}"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="add-btn" style="flex:1" onclick="saveMenuEdit()">${t('saveEdit')}</button>
+      <button class="btn-sm" style="padding:12px" onclick="closeModal()">${t('cancel')}</button>
+    </div>`;
+  document.getElementById('editModal').classList.add('open');
+}
+function setEditTemp(m){
+  const item=menuData.find(md=>md.id===editingId);if(item)item.tempMode=m;
+  document.querySelectorAll('#modalBody .temp-toggle-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  const hw=document.getElementById('ep_hot'),iw=document.getElementById('ep_ice');
+  if(hw)hw.style.display=m==='ice'?'none':'';
+  if(iw)iw.style.display=(m==='hot'||m==='none')?'none':'';
+}
+function saveMenuEdit(){
+  const item=menuData.find(m=>m.id===editingId);if(!item)return;
+  item.name=document.getElementById('em_name').value.trim()||item.name;
+  item.cat=document.getElementById('em_cat').value.trim().toUpperCase()||item.cat;
+  item.price=parseInt(document.getElementById('em_price')?.value)||item.price;
+  const pi=parseInt(document.getElementById('em_priceIce')?.value);item.priceIce=pi||null;
+  saveMenu();closeModal();renderMenuPage();showToast(t('toastSave'));
+}
+
+/* ── EDIT ORDER ── */
+function openEditOrder(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);if(!order)return;
+  editingId=id;
+  document.getElementById('modalTitle').textContent='✏️ แก้ไขออเดอร์';
+  renderEditOrderModal(id);
+  document.getElementById('editModal').classList.add('open');
+}
+
+function renderEditOrderModal(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);if(!order)return;
+  let itemsHtml=order.items.map((item,i)=>`
+    <div class="edit-item-row" draggable="true" data-idx="${i}"
+      ondragstart="dragStart(event,${i})" ondragover="dragOver(event)" ondrop="dragDrop(event,${i},'${id}')"
+      style="display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:.5px solid var(--border);cursor:grab;background:var(--card);border-radius:8px;margin-bottom:3px">
+      <span style="color:var(--muted);font-size:16px;cursor:grab;flex-shrink:0">⠿</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600">${item.name}</div>
+        ${item.addonStr?`<div style="font-size:11px;color:var(--accent2)">✨ ${item.addonStr}</div>`:''}
+      </div>
+      <input type="number" inputmode="numeric" value="${item.qty}" min="0"
+        style="width:52px;padding:6px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;text-align:center"
+        onchange="updateOrderItem('${id}',${i},this.value)">
+      <span style="font-size:13px;font-weight:800;min-width:48px;text-align:right;color:var(--accent)">฿${item.price*item.qty}</span>
+    </div>`).join('');
+
+  document.getElementById('modalBody').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <div>
+        <label class="form-label" style="display:block;margin-bottom:4px">เลขออเดอร์</label>
+        <input class="form-input" id="edit_id" value="${order.id}" style="font-weight:800;color:var(--accent)">
+      </div>
+      <div>
+        <label class="form-label" style="display:block;margin-bottom:4px">วันที่</label>
+        <input class="form-input" id="edit_date" value="${order.date||''}">
+      </div>
+      <div style="grid-column:1/-1">
+        <label class="form-label" style="display:block;margin-bottom:4px">เวลา</label>
+        <input class="form-input" id="edit_time" value="${order.timeStr||''}">
+      </div>
+    </div>
+    <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">รายการ (ลากเพื่อเรียงลำดับ)</div>
+    <div id="edit_items_list">${itemsHtml}</div>
+    <div style="font-size:12px;color:var(--accent);font-weight:700;text-align:right;padding:6px 0">รวม: ฿${order.total}</div>
+    <div style="margin-top:4px">
+      <label class="form-label" style="display:block;margin-bottom:4px">${t('noteLabel')}</label>
+      <textarea class="note-inp" id="edit_note" style="height:56px">${order.note||''}</textarea>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="add-btn" style="flex:1" onclick="saveOrderEdit('${id}')">${t('saveEdit')}</button>
+      <button class="btn-sm" style="padding:12px" onclick="closeModal()">${t('cancel')}</button>
+    </div>`;
+}
+
+let dragSrcIdx=-1;
+function dragStart(e,idx){dragSrcIdx=idx;e.dataTransfer.effectAllowed='move';}
+function dragOver(e){e.preventDefault();e.dataTransfer.dropEffect='move';}
+function dragDrop(e,targetIdx,orderId){
+  e.preventDefault();
+  if(dragSrcIdx===targetIdx)return;
+  const order=orders.find(o=>(o.fullId||o.id)===orderId);if(!order)return;
+  const items=order.items;
+  const moved=items.splice(dragSrcIdx,1)[0];
+  items.splice(targetIdx,0,moved);
+  order.total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  renderEditOrderModal(orderId);
+}
+function updateOrderItem(orderId,idx,val){
+  const order=orders.find(o=>(o.fullId||o.id)===orderId);if(!order)return;
+  const qty=parseInt(val)||0;
+  if(qty<=0)order.items.splice(idx,1);else order.items[idx].qty=qty;
+  order.total=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+}
+function saveOrderEdit(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);
+  if(order){
+    const newId=document.getElementById('edit_id')?.value.trim();
+    if(newId&&newId!==order.id)order.id=newId;
+    const newDate=document.getElementById('edit_date')?.value.trim();
+    if(newDate)order.date=newDate;
+    const newTime=document.getElementById('edit_time')?.value.trim();
+    if(newTime)order.timeStr=newTime;
+    order.note=document.getElementById('edit_note')?.value||'';
+  }
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  closeModal();
+  const cur=document.querySelector('.page.active')?.id.replace('page-','');
+  if(cur==='receipt')renderReceiptPage();
+  else renderOrdersPage();
+  showToast(t('toastSave'));
+}
+function deleteOrder(id){
+  orders=orders.filter(o=>(o.fullId||o.id)!==id);
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  sbDeleteOrder(id); // delete from Supabase
+  const cur=document.querySelector('.page.active')?.id.replace('page-','');
+  if(cur==='receipt')renderReceiptPage();
+  else renderOrdersPage();
+  showToast(t('toastDelete'));
+}
+function closeModal(){document.getElementById('editModal').classList.remove('open');editingId=null;}
+
+/* ── IMPORT / EXPORT ── */
+function exportJSON(){const b=new Blob([JSON.stringify(orders,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cafe420_orders.json';a.click();}
+function exportCSV(){
+  const rows=[['ออเดอร์','วันที่','เวลา','ชาย','หญิง','สัญชาติ','รายการ','หมายเหตุ','ยอดรวม']];
+  orders.forEach(o=>{const c=o.customer||{};rows.push([o.id,o.date||'',o.timeStr||o.time,c.malePax||0,c.femalePax||0,c.nationality||'',o.items.map(i=>i.name+'x'+i.qty).join(';'),o.note||'',o.total]);});
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const b=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cafe420_orders.csv';a.click();
+}
+function importJSON(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(Array.isArray(d)){orders=[...d,...orders];localStorage.setItem('cafe420_orders',JSON.stringify(orders));showToast('✓ Import JSON สำเร็จ');renderOrdersPage();}}catch{showToast('⚠ ไฟล์ JSON ไม่ถูกต้อง');}};r.readAsText(file);
+}
+function importCSV(e){
+  const file=e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const lines=ev.target.result.split('\n').filter(l=>l.trim());
+      const imported=[];
+      lines.slice(1).forEach(line=>{
+        const cols=line.match(/(".*?"|[^,]+)/g)||[];
+        const cl=c=>c?c.replace(/^"|"$/g,'').replace(/""/g,'"'):'';
+        const id=cl(cols[0]),date=cl(cols[1]),time=cl(cols[2]),male=parseInt(cl(cols[3]))||0,female=parseInt(cl(cols[4]))||0,nat=cl(cols[5]),items=cl(cols[6]),note=cl(cols[7]),total=parseInt(cl(cols[8]))||0;
+        if(id&&total)imported.push({id,fullId:'IMP-'+Date.now()+Math.random(),date,time,timeStr:time,items:items.split(';').map(s=>({name:s,qty:1,emoji:'☕',price:0,addonStr:''})),note,total,customer:{malePax:male,femalePax:female,pax:male+female,nationality:nat}});
+      });
+      if(imported.length){orders=[...imported,...orders];localStorage.setItem('cafe420_orders',JSON.stringify(orders));showToast(`✓ Import CSV ${imported.length} ออเดอร์`);renderOrdersPage();}
+      else showToast('⚠ ไม่มีข้อมูลใน CSV');
+    }catch{showToast('⚠ ไฟล์ CSV ไม่ถูกต้อง');}
+  };
+  r.readAsText(file,'UTF-8');
+}
+
+/* ── GOOGLE SHEETS ── */
+function connectSheets(){
+  const inp=document.getElementById('sheetUrlInput');if(!inp)return;
+  const url=inp.value.trim();
+  if(!url||!url.includes('script.google.com')){showToast('⚠ URL ไม่ถูกต้อง');return;}
+  localStorage.setItem('cafe420_sheet_url',url);
+  showToast('✓ บันทึก URL แล้ว');renderOrdersPage();
+}
+function disconnectSheets(){localStorage.removeItem('cafe420_sheet_url');showToast('ยกเลิกการเชื่อม Sheets');renderOrdersPage();}
+async function sendToSheets(order){
+  const url=localStorage.getItem('cafe420_sheet_url');if(!url)return;
+  try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'order',order})});}catch{}
+}
+async function syncSheets(){
+  const url=localStorage.getItem('cafe420_sheet_url');if(!url)return;
+  showToast('กำลัง Sync '+orders.length+' ออเดอร์...');
+  try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'bulk',orders})});showToast('✓ Sync สำเร็จ');}
+  catch{showToast('⚠ Sync ล้มเหลว');}
+}
+
+
+/* ═══════════════════ RECEIPT / POS ═══════════════════ */
+let receiptFilter='today';
+let receiptSearch='';
+
+function renderReceiptPage(){
+  const now=new Date();
+  let filtered=orders;
+  if(receiptFilter==='today') filtered=orders.filter(o=>{try{return new Date(o.time).toDateString()===now.toDateString()}catch{return false;}});
+  else if(receiptFilter==='week'){const wa=new Date(now-7*864e5);filtered=orders.filter(o=>{try{return new Date(o.time)>=wa}catch{return false;}});}
+  if(receiptSearch.trim()){
+    const q=receiptSearch.toLowerCase();
+    filtered=filtered.filter(o=>o.id.toLowerCase().includes(q)||o.items.some(i=>i.name.toLowerCase().includes(q))||String(o.total).includes(q));
+  }
+  const todayOrds=orders.filter(o=>{try{return new Date(o.time).toDateString()===now.toDateString()}catch{return false;}});
+  const todayRev=todayOrds.reduce((s,o)=>s+o.total,0);
+
+  let h=`
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+    <div style="background:linear-gradient(135deg,#7c4dbd,#a87dd4);border-radius:12px;padding:12px;color:#fff;text-align:center">
+      <div style="font-size:20px;font-weight:900">฿${todayRev.toLocaleString()}</div>
+      <div style="font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.4px">${t('todaySales')}</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#7c4dbd,#a87dd4);border-radius:12px;padding:12px;color:#fff;text-align:center">
+      <div style="font-size:20px;font-weight:900">${todayOrds.length}</div>
+      <div style="font-size:10px;opacity:.85;text-transform:uppercase;letter-spacing:.4px">${t('todayBills')}</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+    <div class="receipt-filter">
+      <button class="rf-btn${receiptFilter==='today'?' active':''}" onclick="setReceiptFilter('today')">${t('today')}</button>
+      <button class="rf-btn${receiptFilter==='week'?' active':''}" onclick="setReceiptFilter('week')">${t('week')}</button>
+      <button class="rf-btn${receiptFilter==='all'?' active':''}" onclick="setReceiptFilter('all')">${t('allTime')}</button>
+    </div>
+    <div class="view-toggle" style="flex-shrink:0">
+      <button class="view-btn${receiptView==='card'?' active':''}" onclick="setReceiptView('card')">${t('cardView')}</button>
+      <button class="view-btn${receiptView==='table'?' active':''}" onclick="setReceiptView('table')">${t('tableView')}</button>
+    </div>
+  </div>
+  <input class="receipt-search" placeholder="🔍 ${t('receiptSearchPH')}" value="${receiptSearch}" oninput="receiptSearch=this.value;renderReceiptPage()">
+  <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600">${filtered.length} ${t('bills')}</div>`;
+
+  if(!filtered.length){
+    h+=`<div class="no-data">${t('noData')}</div>`;
+  } else if(receiptView==='table'){
+    // TABLE VIEW
+    h+=`<div class="receipt-table-wrap"><table class="receipt-table">
+      <tr>
+        <th>${t('orders')}</th>
+        <th>${t('today')}</th>
+        <th>เวลา</th>
+        <th>${t('male')}/${t('female')}</th>
+        <th>${t('nationality')}</th>
+        <th>${t('receiptItems')}</th>
+        <th>${t('noteLabel')}</th>
+        <th style="text-align:right">${t('receiptTotal')}</th>
+        <th></th>
+      </tr>
+      ${filtered.map(o=>{
+        const cc=o.customer||{};
+        const mP=cc.malePax||0,fP=cc.femalePax||0;
+        const custTxt=(mP+fP)>0?`${t('male')}${mP} ${t('female')}${fP}`:'-';
+        const itemsTxt=o.items.map(i=>i.name+'×'+i.qty).join(', ');
+        const timePart=(o.timeStr||'').split(' ').pop()||'';
+        return`<tr>
+          <td class="rt-id">${o.id}</td>
+          <td style="font-size:11px;color:var(--muted)">${o.date||''}</td>
+          <td style="font-size:11px;color:var(--muted)">${timePart}</td>
+          <td style="font-size:11px">${custTxt}</td>
+          <td style="font-size:11px;color:var(--muted)">${cc.nationality||'-'}</td>
+          <td style="font-size:11px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${itemsTxt}">${itemsTxt}</td>
+          <td style="font-size:11px;color:var(--muted)">${o.note||'-'}</td>
+          <td class="rt-amt">฿${o.total.toLocaleString()}</td>
+          <td><div class="rt-actions">
+            <button class="btn-sm" style="padding:5px 8px;font-size:11px" onclick="openReceiptModal('${o.fullId||o.id}')">🧾</button>
+            <button class="btn-sm" style="padding:5px 8px;font-size:11px" onclick="openEditOrder('${o.fullId||o.id}')">✏️</button>
+            <button class="btn-sm" style="padding:5px 8px;font-size:11px" onclick="printReceiptById('${o.fullId||o.id}')">🖨️</button>
+            <button class="btn-sm btn-danger" style="padding:5px 8px;font-size:11px" onclick="moveOrder('${o.fullId||o.id}',-1)">↑</button>
+            <button class="btn-sm" style="padding:5px 8px;font-size:11px" onclick="moveOrder('${o.fullId||o.id}',1)">↓</button>
+            <button class="btn-sm btn-danger" style="padding:5px 8px;font-size:11px" onclick="deleteOrder('${o.fullId||o.id}')">🗑</button>
+          </div></td>
+        </tr>`;
+      }).join('')}
+    </table></div>`;
+  } else {
+    // CARD VIEW
+    h+=`<div class="receipt-list">`;
+    filtered.forEach(o=>{
+      const cc=o.customer||{};
+      const mP=cc.malePax||0,fP=cc.femalePax||0;
+      const custH=(mP+fP)>0?`<div class="rc-cust">${mP>0?`<span class="rc-cust-badge" style="background:#e8f3fd;color:var(--male)">${t('male')} ${mP}</span>`:''}${fP>0?`<span class="rc-cust-badge" style="background:#fde8f2;color:var(--female)">${t('female')} ${fP}</span>`:''}${cc.nationality?`<span class="rc-cust-badge" style="background:var(--light);color:var(--muted)">${cc.nationality}</span>`:''}</div>`:'';
+      const itemPreview=o.items.slice(0,3).map(i=>`${i.name}×${i.qty}`).join(', ')+(o.items.length>3?` +${o.items.length-3}`:'' );
+      h+=`<div class="receipt-card" onclick="openReceiptModal('${o.fullId||o.id}')">
+        <div class="rc-head">
+          <div><div class="rc-id">${o.id}</div><div class="rc-time">${o.timeStr||o.date||''}</div></div>
+          <div class="rc-total">฿${o.total.toLocaleString()}</div>
+        </div>
+        ${custH}
+        <div class="rc-items">${itemPreview}</div>
+        <div class="rc-actions">
+          <button class="btn-sm" style="background:linear-gradient(135deg,#7c4dbd,#a87dd4);color:#fff;border:none;flex:1" onclick="event.stopPropagation();openReceiptModal('${o.fullId||o.id}')">${t('viewReceipt')}</button>
+          <button class="btn-sm" onclick="event.stopPropagation();openEditOrder('${o.fullId||o.id}')">${t('editMenu')}</button>
+          <button class="btn-sm" onclick="event.stopPropagation();printReceiptById('${o.fullId||o.id}')">${t('printReceipt')}</button>
+          <button class="btn-sm" style="padding:7px 9px" onclick="event.stopPropagation();moveOrder('${o.fullId||o.id}',-1)" title="เลื่อนขึ้น">↑</button>
+          <button class="btn-sm" style="padding:7px 9px" onclick="event.stopPropagation();moveOrder('${o.fullId||o.id}',1)" title="เลื่อนลง">↓</button>
+          <button class="btn-sm btn-danger" onclick="event.stopPropagation();deleteOrder('${o.fullId||o.id}')">${t('deleteMenu')}</button>
+        </div>
+      </div>`;
+    });
+    h+='</div>';
+  }
+  document.getElementById('page-receipt').innerHTML=h;
+}
+
+function setReceiptFilter(f){receiptFilter=f;renderReceiptPage();}
+function setReceiptView(v){receiptView=v;renderReceiptPage();}
+
+function buildReceiptHTML(order){
+  const now=new Date();
+  const printTime=now.toLocaleString('th-TH');
+  const c=order.customer||{};
+  const mP=c.malePax||0,fP=c.femalePax||0;
+  const subtotal=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  const vat=Math.round(subtotal*7/107);
+  const beforeVat=subtotal-vat;
+  let itemsHtml='';
+  order.items.forEach(i=>{
+    const addonTxt=i.addonStr?`<div style="font-size:11px;color:#666;padding-left:8px">+ ${i.addonStr}</div>`:'';
+    itemsHtml+=`<div class="r-row"><span class="r-name">${i.name}${i.qty>1?` ×${i.qty}`:''}</span><span class="r-amt">฿${(i.price*i.qty).toLocaleString()}</span></div>${addonTxt}`;
+  });
+  const custSection=(mP+fP)>0?`
+    <hr class="r-divider">
+    <div class="r-section">${t('receiptCust')}</div>
+    ${mP>0?`<div class="r-cust-row">ชาย: ${mP} คน</div>`:''}
+    ${fP>0?`<div class="r-cust-row">หญิง: ${fP} คน</div>`:''}
+    ${c.nationality?`<div class="r-cust-row">สัญชาติ: ${c.nationality}</div>`:''}
+  `:'';
+  const noteSection=order.note?`<hr class="r-divider"><div class="r-section">หมายเหตุ</div><div class="r-cust-row">${order.note}</div>`:'';
+
+  return `<div class="pos-receipt" id="receipt-content">
+    <div class="r-logo">420 Friendly Cafe</div>
+    <div class="r-sub">${t('receiptTitle')}</div>
+    <hr class="r-divider-solid">
+    <div class="r-row"><span>วันที่:</span><span>${order.date||''}</span></div>
+    <div class="r-row"><span>เวลา:</span><span>${(order.timeStr||'').split(' ').pop()||''}</span></div>
+    <div class="r-row"><span>ออเดอร์:</span><span style="font-weight:900;font-size:15px">${order.id}</span></div>
+    <div class="r-order-num">${order.id}</div>
+    <hr class="r-divider">
+    <div class="r-section">รายการสินค้า</div>
+    ${itemsHtml}
+    <hr class="r-divider">
+    <div class="r-tax-row"><span>ราคาก่อน VAT 7%</span><span>฿${beforeVat.toLocaleString()}</span></div>
+    <div class="r-tax-row"><span>VAT 7%</span><span>฿${vat.toLocaleString()}</span></div>
+    <hr class="r-divider-solid">
+    <div class="r-total-row"><span>รวมทั้งสิ้น</span><span>฿${subtotal.toLocaleString()}</span></div>
+    <hr class="r-divider">
+    <div class="r-tax-row" style="text-align:center;justify-content:center;font-size:10px">จำนวน ${order.items.reduce((s,i)=>s+i.qty,0)} รายการ</div>
+    ${custSection}
+    ${noteSection}
+    <hr class="r-divider">
+    <div class="r-footer">${t('receiptFooter')}</div>
+    <div class="r-footer" style="margin-top:4px;font-size:10px">พิมพ์: ${printTime}</div>
+  </div>`;
+}
+
+function openReceiptModal(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);if(!order)return;
+  document.getElementById('modalTitle').textContent='ใบเสร็จ '+order.id;
+  document.getElementById('modalBody').innerHTML=buildReceiptHTML(order)+`
+    <div class="print-btn-row">
+      <button class="print-btn secondary" onclick="closeModal()">ปิด</button>
+      <button class="print-btn primary" onclick="printReceiptById('${id}')">🖨️ พิมพ์ใบเสร็จ</button>
+    </div>`;
+  document.getElementById('editModal').classList.add('open');
+}
+
+function printReceiptById(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);if(!order)return;
+  // Use inline strings (new window has no access to t())
+  const PRINT_LANG={
+    th:{title:'ใบเสร็จรับเงิน',items:'รายการสินค้า',total:'รวมทั้งสิ้น',
+        beforeVat:'ราคาก่อน VAT',cust:'ข้อมูลลูกค้า',note:'หมายเหตุ',
+        footer:'ขอบคุณที่ใช้บริการ',male:'ชาย',female:'หญิง',nat:'สัญชาติ',
+        printed:'พิมพ์',pieces:'รายการ'},
+    en:{title:'RECEIPT',items:'Items',total:'Total',
+        beforeVat:'Before VAT',cust:'Customer',note:'Note',
+        footer:'Thank you for your visit',male:'Male',female:'Female',nat:'Nationality',
+        printed:'Printed',pieces:'items'},
+    ja:{title:'領収書',items:'商品',total:'合計',
+        beforeVat:'税抜価格',cust:'顧客情報',note:'メモ',
+        footer:'ご来店ありがとうございました',male:'男性',female:'女性',nat:'国籍',
+        printed:'印刷',pieces:'品目'},
+  };
+  const L=PRINT_LANG[lang]||PRINT_LANG.th;
+  const win=window.open('','_blank','width=400,height=750');
+  if(!win)return;
+  const subtotal=order.items.reduce((s,i)=>s+i.price*i.qty,0);
+  const vat=Math.round(subtotal*7/107);
+  const beforeVat=subtotal-vat;
+  const cc=order.customer||{};
+  const mP=cc.malePax||0,fP=cc.femalePax||0;
+  const payMap={cash:'💵 Cash',qr:'📱 QR',yui:'🌸 Yu-i San'};
+  const payLbl=payMap[order.payMethod]||'💵 Cash';
+
+  let itemsHtml='';
+  order.items.forEach(i=>{
+    itemsHtml+=`<div class="r-row"><span class="r-name">${i.name}${i.qty>1?' ×'+i.qty:''}</span><span class="r-amt">฿${(i.price*i.qty).toLocaleString()}</span></div>`;
+    if(i.addonStr)itemsHtml+=`<div class="addon-txt">+ ${i.addonStr}</div>`;
+  });
+
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+<title>${order.id}</title>
+<style>
+body{margin:0;padding:16px;background:#fff;font-family:'Courier New',monospace;font-size:13px;line-height:1.6;color:#000;max-width:320px}
+.r-logo{text-align:center;font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:2px}
+.r-sub{text-align:center;font-size:11px;color:#555;margin-bottom:10px}
+hr{border:none;border-top:1px dashed #999;margin:8px 0}
+.solid{border:none;border-top:2px solid #000;margin:8px 0}
+.r-row{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.r-name{flex:1;word-break:break-word}
+.r-amt{white-space:nowrap;font-weight:700;min-width:60px;text-align:right}
+.r-total-row{display:flex;justify-content:space-between;font-size:16px;font-weight:900;padding:4px 0}
+.r-tax-row{display:flex;justify-content:space-between;font-size:11px;color:#555;padding:1px 0}
+.r-footer{text-align:center;font-size:11px;color:#555;margin-top:2px}
+.r-order-num{text-align:center;font-size:24px;font-weight:900;letter-spacing:4px;padding:8px 0;border:2px solid #000;margin:10px 0}
+.r-section{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:8px;margin-bottom:2px}
+.r-cust-row{font-size:12px;color:#333}
+.addon-txt{font-size:11px;color:#666;padding-left:8px}
+@media print{@page{margin:0;size:80mm auto}body{padding:8px}}
+</style></head><body>
+<div class="r-logo">420 Friendly Cafe</div>
+<div class="r-sub">${L.title}</div>
+<div class="solid"></div>
+<div class="r-row"><span>Order:</span><span style="font-weight:900;font-size:15px">${order.id}</span></div>
+<div class="r-row"><span>Date:</span><span>${order.date||''}</span></div>
+<div class="r-row"><span>Time:</span><span>${(order.timeStr||'').split(' ').pop()||''}</span></div>
+<div class="r-row"><span>Pay:</span><span>${payLbl}</span></div>
+<div class="r-order-num">${order.id}</div>
+<hr>
+<div class="r-section">${L.items}</div>
+${itemsHtml}
+<hr>
+<div class="r-tax-row"><span>${L.beforeVat} 7%</span><span>฿${beforeVat.toLocaleString()}</span></div>
+<div class="r-tax-row"><span>VAT 7%</span><span>฿${vat.toLocaleString()}</span></div>
+<div class="solid"></div>
+<div class="r-total-row"><span>${L.total}</span><span>฿${subtotal.toLocaleString()}</span></div>
+<hr>
+<div class="r-tax-row" style="text-align:center;justify-content:center">${order.items.reduce((s,i)=>s+i.qty,0)} ${L.pieces}</div>
+${(mP+fP)>0?`<hr><div class="r-section">${L.cust}</div>${mP>0?`<div class="r-cust-row">${L.male}: ${mP}</div>`:''} ${fP>0?`<div class="r-cust-row">${L.female}: ${fP}</div>`:''} ${cc.nationality?`<div class="r-cust-row">${L.nat}: ${cc.nationality}</div>`:''}`:``}
+${order.note?`<hr><div class="r-section">${L.note}</div><div class="r-cust-row">${order.note}</div>`:''}
+<hr>
+<div class="r-footer">${L.footer}</div>
+<div class="r-footer" style="font-size:10px;margin-top:4px">${L.printed}: ${new Date().toLocaleString()}</div>
+</body></html>`);
+  win.document.close();
+  setTimeout(()=>{win.focus();win.print();},400);
+}
+
+function setSyncStatus(state,msg){
+  const dot=document.getElementById('supaDot');
+  const txt=document.getElementById('supaStatus');
+  const bar=document.getElementById('supaBar');
+  if(!dot||!txt)return;
+  dot.className='supa-dot'+(state==='ok'?' ok':state==='err'?' err':' sync');
+  txt.textContent=msg;
+  bar.style.opacity=state==='ok'?'0.7':'1';
+}
+
+// ── Load orders from Supabase ──────────────────────────────────────────────
+/* ═══════════════════ SUPABASE ═══════════════════ */
+const SB_URL='https://jskmbiqdzexhblezylni.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impza21iaXFkemV4aGJsZXp5bG5pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2MjgwMjUsImV4cCI6MjA5NTIwNDAyNX0.ca2Rc7w1BY03n9IunjKevOoK9-48uu7C03Erxgz-_80';
+const SB_HEADERS={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'};
+
+async function sbLoadOrders(){
+  setSyncStatus('sync','กำลังโหลด...');
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/orders?select=data&order=created_at.desc',{headers:SB_HEADERS});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const rows=await r.json();
+    if(rows&&rows.length>0){
+      orders=rows.map(row=>row.data);
+      localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+    }
+    sbOnline=true;
+    setSyncStatus('ok','ซิงก์แล้ว ('+orders.length+' ออเดอร์)');
+    // flush queue
+    if(syncQueue.length>0)flushQueue();
+  }catch(e){
+    sbOnline=false;
+    setSyncStatus('err','Offline — ใช้ข้อมูลในเครื่อง');
+    console.warn('Supabase load error:',e);
+  }
+}
+
+// ── Save single order to Supabase ──────────────────────────────────────────
+async function sbSaveOrder(order){
+  if(!sbOnline){syncQueue.push(order);saveSyncQueue();return;}
+  setSyncStatus('sync','กำลังบันทึก...');
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/orders',{
+      method:'POST',
+      headers:{...SB_HEADERS,'Prefer':'resolution=merge-duplicates'},
+      body:JSON.stringify({id:order.fullId||order.id,data:order})
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    setSyncStatus('ok','บันทึกแล้ว ✓');
+  }catch(e){
+    sbOnline=false;
+    syncQueue.push(order);saveSyncQueue();
+    setSyncStatus('err','บันทึกไม่ได้ — บันทึกไว้รอ sync');
+    console.warn('Supabase save error:',e);
+  }
+}
+
+// ── Delete order from Supabase ─────────────────────────────────────────────
+async function sbDeleteOrder(id){
+  if(!sbOnline)return;
+  try{
+    await fetch(SB_URL+`/rest/v1/orders?id=eq.${encodeURIComponent(id)}`,{method:'DELETE',headers:SB_HEADERS});
+  }catch(e){console.warn('Supabase delete error:',e);}
+}
+
+// ── Flush offline queue ────────────────────────────────────────────────────
+async function flushQueue(){
+  if(isSyncing||syncQueue.length===0)return;
+  isSyncing=true;
+  setSyncStatus('sync',`Sync ${syncQueue.length} ออเดอร์ค้าง...`);
+  const failed=[];
+  for(const order of syncQueue){
+    try{
+      const r=await fetch(SB_URL+'/rest/v1/orders',{
+        method:'POST',
+        headers:{...SB_HEADERS,'Prefer':'resolution=merge-duplicates'},
+        body:JSON.stringify({id:order.fullId||order.id,data:order})
+      });
+      if(!r.ok)throw new Error('HTTP '+r.status);
+    }catch{failed.push(order);}
+  }
+  syncQueue=failed;
+  saveSyncQueue();
+  isSyncing=false;
+  setSyncStatus(failed.length===0?'ok':'err',failed.length===0?`ซิงก์เสร็จ ✓`:`ค้างอยู่ ${failed.length} ออเดอร์`);
+}
+
+// ── Sync all local → Supabase (manual) ────────────────────────────────────
+async function sbSyncAll(){
+  if(!sbOnline){showToast('⚠ ไม่มีการเชื่อมต่อ');return;}
+  setSyncStatus('sync',`Sync ทั้งหมด ${orders.length} ออเดอร์...`);
+  const body=orders.map(o=>{return{id:o.fullId||o.id,data:o}});
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/orders',{
+      method:'POST',
+      headers:{...SB_HEADERS,'Prefer':'resolution=merge-duplicates'},
+      body:JSON.stringify(body)
+    });
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    showToast('✓ Sync '+orders.length+' ออเดอร์ขึ้น Supabase');
+    setSyncStatus('ok','ซิงก์แล้ว ✓');
+  }catch(e){showToast('⚠ Sync ล้มเหลว: '+e.message);setSyncStatus('err','Sync ล้มเหลว');}
+}
+
+// ── Sync queue persistence ─────────────────────────────────────────────────
+function saveSyncQueue(){localStorage.setItem('cafe420_syncQueue',JSON.stringify(syncQueue));}
+function loadSyncQueue(){try{syncQueue=JSON.parse(localStorage.getItem('cafe420_syncQueue')||'[]')}catch{syncQueue=[]}}
+
+// ── Check connectivity ─────────────────────────────────────────────────────
+async function checkOnline(){
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/orders?limit=0',{headers:SB_HEADERS});
+    sbOnline=r.ok;
+    if(sbOnline&&syncQueue.length>0)flushQueue();
+    else if(sbOnline)setSyncStatus('ok','ออนไลน์');
+    else setSyncStatus('err','Offline');
+  }catch{sbOnline=false;setSyncStatus('err','Offline');}
+}
+setInterval(checkOnline,30000); // check every 30s
+
+
+
+/* ── QUICK ADD ── */
+let qaCurrentCat='';
+let qaTemp='none';
+
+function openQA(cat){
+  qaCurrentCat=cat;
+  qaTemp='none';
+  document.getElementById('qaTitle').textContent='+ เพิ่มเมนูใน '+cat;
+  document.getElementById('qaName').value='';
+  document.getElementById('qaPrice').value='';
+  document.getElementById('qaPriceIce').value='';
+  setQATemp('none');
+  document.getElementById('qaPopup').classList.add('open');
+  setTimeout(()=>document.getElementById('qaName').focus(),100);
+}
+function closeQA(){document.getElementById('qaPopup').classList.remove('open');}
+function setQATemp(m){
+  qaTemp=m;
+  ['None','Hot','Ice','Both'].forEach(x=>document.getElementById('qaTmp'+x)?.classList.remove('active'));
+  document.getElementById('qaTmp'+m.charAt(0).toUpperCase()+m.slice(1))?.classList.add('active');
+  // show/hide price fields
+  const pf=document.getElementById('qaPriceField');
+  const pif=document.getElementById('qaPriceIceField');
+  const pl=document.getElementById('qaPriceLabel');
+  if(m==='none'){pf.style.display='';pif.style.display='none';pl.textContent='ราคา (฿)';}
+  else if(m==='hot'){pf.style.display='';pif.style.display='none';pl.textContent='ราคาร้อน (฿)';}
+  else if(m==='ice'){pf.style.display='none';pif.style.display='';pl.textContent='';}
+  else{pf.style.display='';pif.style.display='';pl.textContent='ราคาร้อน (฿)';}
+}
+function confirmQA(){
+  const name=document.getElementById('qaName').value.trim();
+  if(!name){document.getElementById('qaName').focus();return;}
+  const price=parseInt(document.getElementById('qaPrice').value)||0;
+  const priceIce=parseInt(document.getElementById('qaPriceIce').value)||null;
+  const finalPrice=qaTemp==='ice'?(priceIce||0):price;
+  if(!finalPrice&&qaTemp!=='ice'){document.getElementById('qaPrice').focus();return;}
+  const id='q'+Date.now();
+  menuData.push({id,name,cat:qaCurrentCat,emoji:'☕',price:finalPrice,priceIce:qaTemp==='both'?priceIce:null,tempMode:qaTemp});
+  saveMenu();
+  // trigger AI image gen in background
+  genImg(id,name).then(src=>{if(src){const w=document.querySelector(`[data-item-id="${id}"] .drink-img-wrap`);if(w)w.innerHTML=`<img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block" alt="${name}">`;}});
+  closeQA();
+  renderOrderPage();
+  showToast('✓ เพิ่ม '+name+' แล้ว');
+}
+
+
+
+/* ════════════════════ YU-I SAN PAGE ════════════════════ */
+let yuiDateFilter='today';
+
+function getYuiTodayStr(){
+  return new Date().toLocaleDateString('th-TH',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\//g,'-');
+}
+
+function renderYuiPage(){
+  const todayStr=getYuiTodayStr();
+
+  // ── FIX: "วันนี้" always resolves to today's actual date string ──
+  const effectiveDate = yuiDateFilter==='today' ? todayStr : yuiDateFilter;
+
+  const allDates=[...new Set(orders.map(o=>o.date||'').filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  // make sure todayStr is always in the list even if no orders yet
+  const dateList = allDates.includes(todayStr) ? allDates : [todayStr,...allDates];
+
+  // Filter by effective date
+  const filtered = orders.filter(o=>o.date===effectiveDate);
+
+  // Stats — ALL orders are checkable (any payment method)
+  const totalAll = filtered.reduce((s,o)=>s+o.total,0);
+  const checkedAll = filtered.filter(o=>o.yuiChecked).reduce((s,o)=>s+o.total,0);
+  const uncheckedAll = totalAll - checkedAll;
+  const checkedCount = filtered.filter(o=>o.yuiChecked).length;
+  const uncheckedCount = filtered.filter(o=>!o.yuiChecked).length;
+
+  // Pay method breakdown
+  const cashTotal = filtered.filter(o=>!o.payMethod||o.payMethod==='cash').reduce((s,o)=>s+o.total,0);
+  const qrTotal = filtered.filter(o=>o.payMethod==='qr').reduce((s,o)=>s+o.total,0);
+  const yuiTotal = filtered.filter(o=>o.payMethod==='yui').reduce((s,o)=>s+o.total,0);
+
+  let h=`
+  <div class="yui-date-tabs">
+    <button class="yui-date-tab${yuiDateFilter==='today'?' active':''}" onclick="setYuiDate('today')">${t('yuiToday')}</button>
+    ${dateList.filter(d=>d!==todayStr).slice(0,5).map(d=>`<button class="yui-date-tab${effectiveDate===d?' active':''}" onclick="setYuiDate('${d}')">${d}</button>`).join('')}
+    <button class="yui-date-pick-btn" onclick="openDatePick()">📅 เลือกวัน</button>
+  </div>
+
+  <div class="yui-hero">
+    <div class="yui-hero-card unchecked">
+      <div class="yui-num">฿${uncheckedAll.toLocaleString()}</div>
+      <div class="yui-label">รอเข้า Yu-i San (${uncheckedCount} บิล)</div>
+    </div>
+    <div class="yui-hero-card checked">
+      <div class="yui-num">฿${checkedAll.toLocaleString()}</div>
+      <div class="yui-label">เข้า Yu-i San แล้ว (${checkedCount} บิล)</div>
+    </div>
+  </div>
+
+  <div class="yui-summary-box">
+    <div class="yui-summary-title">สรุปยอด — ${effectiveDate}</div>
+    <div class="yui-summary-row">
+      <span class="yui-summary-label">💵 Cash</span>
+      <span class="yui-summary-val">฿${cashTotal.toLocaleString()}</span>
+    </div>
+    <div class="yui-summary-row">
+      <span class="yui-summary-label">📱 QR</span>
+      <span class="yui-summary-val">฿${qrTotal.toLocaleString()}</span>
+    </div>
+    <div class="yui-summary-row">
+      <span class="yui-summary-label">🌸 Yu-i San (ชำระ)</span>
+      <span class="yui-summary-val">฿${yuiTotal.toLocaleString()}</span>
+    </div>
+    <div style="border-top:1.5px solid var(--border);margin:8px 0"></div>
+    <div class="yui-summary-row">
+      <span class="yui-summary-label" style="color:#c2185b;font-weight:700">⏳ รอเข้า Yu-i San</span>
+      <span class="yui-summary-val pending">฿${uncheckedAll.toLocaleString()}</span>
+    </div>
+    <div class="yui-summary-row">
+      <span class="yui-summary-label" style="color:#34a853;font-weight:700">✅ เข้า Yu-i San แล้ว</span>
+      <span class="yui-summary-val done">฿${checkedAll.toLocaleString()}</span>
+    </div>
+    <div class="yui-summary-row" style="margin-top:4px">
+      <span class="yui-summary-label" style="font-weight:800;color:var(--text)">รวมทั้งหมด</span>
+      <span class="yui-summary-val" style="color:var(--accent);font-size:18px">฿${totalAll.toLocaleString()}</span>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <span style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.5px">
+      ทุกออเดอร์ (${filtered.length}) — แตะติ๊กเพื่อยืนยันว่าเข้า Yu-i San แล้ว
+    </span>
+    <button onclick="tickAllYui('${effectiveDate}')" style="padding:6px 12px;border-radius:8px;background:var(--accent);color:#fff;border:none;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0">ติ๊กทั้งหมด</button>
+  </div>`;
+
+  if(!filtered.length){
+    h+=`<div class="no-data" style="padding:30px 0">ไม่มีออเดอร์วันนี้</div>`;
+  } else {
+    // Sort: unchecked first, then checked
+    const sorted=[...filtered.filter(o=>!o.yuiChecked),...filtered.filter(o=>o.yuiChecked)];
+    sorted.forEach(o=>{
+      const checked=!!o.yuiChecked;
+      const items=o.items.slice(0,2).map(i=>i.name+'×'+i.qty).join(', ')+(o.items.length>2?'...':'');
+      const payLbl=o.payMethod==='qr'?'QR':o.payMethod==='yui'?'Yu-i San':'Cash';
+      const payCls=o.payMethod==='qr'?'yui-pay-qr':o.payMethod==='yui'?'yui-pay-yui':'yui-pay-cash';
+      h+=`<div class="yui-order-row${checked?' checked-row':''}" onclick="toggleYuiCheck('${o.fullId||o.id}')">
+        <div class="yui-check-box${checked?' checked':''}">${checked?'✓':''}</div>
+        <div class="yui-order-info">
+          <div class="yui-order-id">${o.id}
+            <span class="${payCls} yui-pay-badge" style="margin-left:4px">${payLbl}</span>
+          </div>
+          <div class="yui-order-time">${(o.timeStr||'').split(' ').pop()||''}</div>
+          <div class="yui-order-items">${items}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="yui-order-amt" style="color:${checked?'#34a853':'#c2185b'}">฿${o.total.toLocaleString()}</div>
+          <div style="font-size:10px;color:${checked?'#34a853':'#c2185b'};font-weight:700;margin-top:2px">${checked?'✅ เข้าแล้ว':'⏳ รอ'}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  document.getElementById('page-yui').innerHTML=h;
+}
+
+function setYuiDate(d){
+  yuiDateFilter=d;
+  renderYuiPage();
+}
+
+function toggleYuiCheck(id){
+  const order=orders.find(o=>(o.fullId||o.id)===id);
+  if(!order)return;
+  order.yuiChecked=!order.yuiChecked;
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  sbSaveOrder(order);
+  renderYuiPage();
+  showToast(order.yuiChecked?'✅ เข้า Yu-i San แล้ว':'↩ ยกเลิกติ๊ก');
+}
+
+function tickAllYui(dateStr){
+  orders.filter(o=>o.date===dateStr&&!o.yuiChecked).forEach(o=>{
+    o.yuiChecked=true;
+    sbSaveOrder(o);
+  });
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  renderYuiPage();
+  showToast('✅ ติ๊กทั้งหมดแล้ว');
+}
+
+
+/* ── DATE PICKER ── */
+let datepickSelected = '';
+
+function openDatePick(){
+  // Populate recent dates from orders
+  const allDates=[...new Set(orders.map(o=>o.date||'').filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  
+  // Recent buttons (last 10 dates with orders)
+  const recentList=document.getElementById('datepickRecentList');
+  const recentTitle=document.getElementById('datepickRecentTitle');
+  if(recentList){
+    if(allDates.length){
+      recentTitle.textContent='วันที่มีออเดอร์ล่าสุด';
+      recentList.innerHTML=allDates.slice(0,10).map(d=>`<button class="datepick-recent-btn" onclick="applyDatePick('${d}')">${d}</button>`).join('');
+    } else {
+      recentTitle.textContent='ยังไม่มีออเดอร์';
+      recentList.innerHTML='';
+    }
+  }
+
+  // Shortcut buttons
+  const shorts=document.getElementById('datepickShortcuts');
+  if(shorts){
+    const today=new Date();
+    const fmt=d=>d.toLocaleDateString('th-TH',{year:'numeric',month:'2-digit',day:'2-digit'}).replace(/\//g,'-');
+    const yesterday=new Date(today);yesterday.setDate(yesterday.getDate()-1);
+    const d7=new Date(today);d7.setDate(d7.getDate()-7);
+    const d30=new Date(today);d30.setDate(d30.getDate()-30);
+    const todayDateStr=fmt(today);
+    shorts.innerHTML=[
+      {label:'วันนี้', date:'today'},
+      {label:'เมื่อวาน', date:fmt(yesterday)},
+      {label:'7 วันก่อน', date:fmt(d7)},
+      {label:'30 วันก่อน', date:fmt(d30)},
+    ].map(s=>`<button class="datepick-short" onclick="applyDatePick('${s.date}')">${s.label}</button>`).join('');
+  }
+
+  // Set current value in date input (convert dd-MM-yyyy BE to yyyy-MM-dd CE)
+  const inp=document.getElementById('datepickInput');
+  if(inp){
+    try{
+      const cur = yuiDateFilter==='today' ? getYuiTodayStr() : yuiDateFilter;
+      // Convert th-TH format (dd-MM-2568) to ISO (2025-MM-dd)
+      const parts=cur.split('-');
+      if(parts.length===3){
+        const buddhistYear=parseInt(parts[2]);
+        const ceYear=buddhistYear>2400?buddhistYear-543:buddhistYear;
+        inp.value=`${ceYear}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
+      }
+    }catch{}
+    datepickSelected='';
+  }
+  document.getElementById('datepickOverlay').classList.add('open');
+}
+
+function closeDatePick(){
+  document.getElementById('datepickOverlay').classList.remove('open');
+  datepickSelected='';
+}
+
+function onDatePickChange(isoVal){
+  if(!isoVal)return;
+  try{
+    const parts=isoVal.split('-');
+    const ceYear=parseInt(parts[0]);
+    const buddhistYear=ceYear+543;
+    const d=`${parts[2]}-${parts[1]}-${buddhistYear}`;
+    applyDatePick(d);
+  }catch{}
+}
+
+function pickDate(d){
+  // Apply immediately and close
+  datepickSelected=d;
+  closeDatePick();
+  setYuiDate(d);
+}
+
+function applyDatePick(d){
+  // Apply date filter immediately and close picker
+  datepickSelected=d;
+  closeDatePick();
+  if(d==='today') setYuiDate('today');
+  else setYuiDate(d);
+}
+
+function confirmDatePick(){
+  // Fallback if user typed in input but didn't trigger change
+  const inp=document.getElementById('datepickInput');
+  if(inp&&inp.value&&!datepickSelected) onDatePickChange(inp.value);
+  else applyDatePick(datepickSelected||'today');
+}
+
+/* ── MOVE ORDER ── */
+function moveOrder(id, dir){
+  const idx=orders.findIndex(o=>(o.fullId||o.id)===id);
+  if(idx<0)return;
+  const newIdx=idx+dir;
+  if(newIdx<0||newIdx>=orders.length)return;
+  [orders[idx],orders[newIdx]]=[orders[newIdx],orders[idx]];
+  localStorage.setItem('cafe420_orders',JSON.stringify(orders));
+  const cur=document.querySelector('.page.active')?.id.replace('page-','');
+  if(cur==='receipt')renderReceiptPage();
+  else renderOrdersPage();
+}
+
+/* ── TOAST ── */
+let _tt=null;
+function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2200);}
+
+/* ── INIT ── */
+loadSyncQueue();
+renderOrderPage(); // render immediately from localStorage
+updateCart();
+sbLoadOrders().then(()=>{
+  renderCurrent(); // re-render after Supabase data loaded
+});
+</script>
+</body>
+</html>
